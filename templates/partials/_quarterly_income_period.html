@@ -1,0 +1,16 @@
+<section class="divider-container">
+  <div class="section_divider_1 label">
+    Partida - Item
+  </div>
+  <div class="section_divider_3 label">
+    {% if before_select_break %}<br>{% endif %}
+    <select id="quater_select" name="dropdown_fiscal_year_1">
+      <option value="">Select Trimester</option>
+      <option value="Q1-(Jan-Mar)">Q1-(Jan-Mar)</option>
+      <option value="Q2-(Apr-Jun)">Q2-(Apr-Jun)</option>
+      <option value="Q3-(Jul-Sep)">Q3-(Jul-Sep)</option>
+      <option value="Q4-(Oct-Dec)">Q4-(Oct-Dec)</option>
+    </select>
+    <input type="number" id="year" name="end_year" min="1000" max="9999" placeholder="year" required>
+  </div>
+</section>

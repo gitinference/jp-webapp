@@ -221,19 +221,19 @@ input {
     background-color: #f8f8f8;
 }
 
-#radio-1 {
+:is(#radio-1, .radio-1) {
     margin-left: 20px;
     margin-top: 10px;
     width: 4%;
 }
 
-#radio-2 {
+:is(#radio-2, .radio-2) {
     width: 3%;
     border: 1px solid #ccc;
     resize: vertical;
 }
 
-#radio-3 {
+:is(#radio-3, .radio-3) {
     width: 3%;
     border: 1px solid #ccc;
     resize: vertical;
@@ -299,7 +299,7 @@ hr {
     border: none;
 }
 
-#signature {
+:is(#signature, .signature) {
     width: 110%;
     height: 45px;
     border: none;
@@ -358,7 +358,7 @@ hr {
     margin: 20px 0;
 }
 
-#label {
+:is(#label, .label) {
     margin-top: 20px;
 }
 
@@ -419,12 +419,12 @@ hr {
     height: 75px;
 }
 
-#title-inputs {
+:is(#title-inputs, .title-inputs) {
     margin-top: 20px;
     width: 24.5%;
 }
 
-#title {
+:is(#title, .title) {
     margin-left: -1px;
 }
 

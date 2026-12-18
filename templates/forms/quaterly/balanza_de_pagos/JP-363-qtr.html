@@ -26,177 +26,177 @@
             <p id="title">JP-363: INVESTMENT IN SECURITIES OF THE CENTRAL GOVERNMENT, MUNICIPIOS***, PUBLIC CORPORATIONS AND OTHER AGENCIES 
                 <br>Quaterly</p>
             <table>
-                <tr id="table-header">
+                <tr class="table-header">
                     <th rowspan="3"> INVESTMENT IN: </th>
                     <th colspan="2"> OUTSTANDING BALANCES (PAR VALUE)<br> (IN THOUSANDS OF DOLLARS)</th>
                     <th rowspan="3"> NAME OF AGENT OR BROKER SERVIVING YOU IN PUERTO RICO** </th>
                 </tr>
 
-                <tr id="table-header">
+                <tr class="table-header">
                     <th> BONDS* </th>
                     <th> NOTES </th>
                 </tr>
 
-                <tr id="table-header">
-                    <th> <select id="quater_select"name="dropdown_fiscal_year_1">
+                <tr class="table-header">
+                    <th> <select name="dropdown_fiscal_year_1" class="quater_select">
                             <option value="">Select Trimester</option>
                             <option value="Q1-(Jan-Mar)">Q1-(Jan-Mar)</option>
                             <option value="Q2-(Apr-Jun)">Q2-(Apr-Jun)</option>
                             <option value="Q3-(Jul-Sep)">Q3-(Jul-Sep)</option>
                             <option value="Q4-(Oct-Dec)">Q4-(Oct-Dec)</option>
                         </select>
-                        <input type="number" id="year" name="bonds_year_left" min="1000" max="9999" placeholder="Year" required>
+                        <input type="number" name="bonds_year_left" min="1000" max="9999" placeholder="Year" required class="year">
                     </th>
-                        <th>    <select id="quater_select"name="dropdown_fiscal_year_2">
+                        <th>    <select name="dropdown_fiscal_year_2" class="quater_select">
                                     <option value="">Select Trimester</option>
                                     <option value="Q1-(Jan-Mar)">Q1-(Jan-Mar)</option>
                                     <option value="Q2-(Apr-Jun)">Q2-(Apr-Jun)</option>
                                     <option value="Q3-(Jul-Sep)">Q3-(Jul-Sep)</option>
                                     <option value="Q4-(Oct-Dec)">Q4-(Oct-Dec)</option>
                                 </select> 
-                                <input type="number" id="year" name="bonds_year_right" min="1000" max="9999" placeholder="Year" required>
+                                <input type="number" name="bonds_year_right" min="1000" max="9999" placeholder="Year" required class="year">
                         </th>
                 </tr>
 
-                <!-- LINE 1 -->
+                
                 <tr>
-                    <th id="invest-column"> 1. Central Government</th>
-                    <th><input type="number" id="input-box" name="CG_bonds" placeholder="$" required></th>
-                    <th><input type="number" id="input-box" name="CG_notes" placeholder="$" required></th>
-                    <th><input type="text" id="input-box" name="CG_name_service" placeholder="Name"></th>
+                    <th class="invest-column"> 1. Central Government</th>
+                    <th><input type="number" name="CG_bonds" placeholder="$" required class="input-box"></th>
+                    <th><input type="number" name="CG_notes" placeholder="$" required class="input-box"></th>
+                    <th><input type="text" name="CG_name_service" placeholder="Name" class="input-box"></th>
                 </tr>
 
-                <!-- LINE 2 -->
+                
                 <tr>
-                    <th id="invest-column"> 2. Municipios</th>
-                    <th><input type="number" id="input-box" name="town_bonds" placeholder="$" required></th>
-                    <th><input type="number" id="input-box" name="town_notes" placeholder="$" required></th>
-                    <th><input type="text" id="input-box" name="town_name_service" placeholder="Name"></th>
+                    <th class="invest-column"> 2. Municipios</th>
+                    <th><input type="number" name="town_bonds" placeholder="$" required class="input-box"></th>
+                    <th><input type="number" name="town_notes" placeholder="$" required class="input-box"></th>
+                    <th><input type="text" name="town_name_service" placeholder="Name" class="input-box"></th>
                 </tr>
 
-                <!-- LINE 3 -->
+                
                 <tr>
-                    <th id="invest-column"> 3. Public Corporations</th>
-                    <th><input type="number" id="input-box" name="PC_bonds" placeholder="$" required></th>
-                    <th><input type="number" id="input-box" name="PC_notes" placeholder="$" required></th>
-                    <th><input type="text" id="input-box" name="PC_name_service" placeholder="Name"></th>
+                    <th class="invest-column"> 3. Public Corporations</th>
+                    <th><input type="number" name="PC_bonds" placeholder="$" required class="input-box"></th>
+                    <th><input type="number" name="PC_notes" placeholder="$" required class="input-box"></th>
+                    <th><input type="text" name="PC_name_service" placeholder="Name" class="input-box"></th>
                 </tr>
 
-                <!-- LINE 4 -->
+                
                 <tr>
-                    <th id="invest-column">a. P.R. Electric Power Authority</th>
-                    <th><input type="number" id="input-box" name="EPA_bonds" placeholder="$" required></th>
-                    <th><input type="number" id="input-box" name="EPA_notes" placeholder="$" required></th>
-                    <th><input type="text" id="input-box" name="EPA_name_service" placeholder="Name"></th>
+                    <th class="invest-column">a. P.R. Electric Power Authority</th>
+                    <th><input type="number" name="EPA_bonds" placeholder="$" required class="input-box"></th>
+                    <th><input type="number" name="EPA_notes" placeholder="$" required class="input-box"></th>
+                    <th><input type="text" name="EPA_name_service" placeholder="Name" class="input-box"></th>
                 </tr>
 
-                <!-- LINE 5 -->
+                
                 <tr>
-                    <th id="invest-column">b. P.R. Highway Authority</th>
-                    <th><input type="number" id="input-box" name="HA_bonds" placeholder="$" required></th>
-                    <th><input type="number" id="input-box" name="HA_notes" placeholder="$" required></th>
-                    <th><input type="text" id="input-box" name="HA_name_service" placeholder="Name"></th>
+                    <th class="invest-column">b. P.R. Highway Authority</th>
+                    <th><input type="number" name="HA_bonds" placeholder="$" required class="input-box"></th>
+                    <th><input type="number" name="HA_notes" placeholder="$" required class="input-box"></th>
+                    <th><input type="text" name="HA_name_service" placeholder="Name" class="input-box"></th>
                 </tr>
 
-                <!-- LINE 6 -->
+                
                 <tr>
-                    <th id="invest-column">c. P.R. Aqueduct and Sewer Authority</th>
-                    <th><input type="number" id="input-box" name="ASA_bonds" placeholder="$" required></th>
-                    <th><input type="number" id="input-box" name="ASA_notes" placeholder="$" required></th>
-                    <th><input type="text" id="input-box" name="ASA_name_service" placeholder="Name"></th>
+                    <th class="invest-column">c. P.R. Aqueduct and Sewer Authority</th>
+                    <th><input type="number" name="ASA_bonds" placeholder="$" required class="input-box"></th>
+                    <th><input type="number" name="ASA_notes" placeholder="$" required class="input-box"></th>
+                    <th><input type="text" name="ASA_name_service" placeholder="Name" class="input-box"></th>
                 </tr>
 
-                <!-- LINE 7 -->
+                
                 <tr>
-                    <th id="invest-column">d. Public Building Authority</th>
-                    <th><input type="number" id="input-box" name="PBA_bonds" placeholder="$" required></th>
-                    <th><input type="number" id="input-box" name="PBA_notes" placeholder="$" required></th>
-                    <th><input type="text" id="input-box" name="PBA_name_service" placeholder="Name"></th>
+                    <th class="invest-column">d. Public Building Authority</th>
+                    <th><input type="number" name="PBA_bonds" placeholder="$" required class="input-box"></th>
+                    <th><input type="number" name="PBA_notes" placeholder="$" required class="input-box"></th>
+                    <th><input type="text" name="PBA_name_service" placeholder="Name" class="input-box"></th>
                 </tr>
 
-                <!-- LINE 8 -->
+                
                 <tr>
-                    <th id="invest-column">e. P.R. Ports Authority</th>
-                    <th><input type="number" id="input-box" name="PA_bonds" placeholder="$" required></th>
-                    <th><input type="number" id="input-box" name="PA_notes" placeholder="$" required></th>
-                    <th><input type="text" id="input-box" name="PA_name_service" placeholder="Name"></th>
+                    <th class="invest-column">e. P.R. Ports Authority</th>
+                    <th><input type="number" name="PA_bonds" placeholder="$" required class="input-box"></th>
+                    <th><input type="number" name="PA_notes" placeholder="$" required class="input-box"></th>
+                    <th><input type="text" name="PA_name_service" placeholder="Name" class="input-box"></th>
                 </tr>
 
-                <!-- LINE 9 -->
+                
                 <tr>
-                    <th id="invest-column">f. P.R. Telephone Authority</th>
-                    <th><input type="number" id="input-box" name="TA_bonds" placeholder="$" required></th>
-                    <th><input type="number" id="input-box" name="TA_notes" placeholder="$" required></th>
-                    <th><input type="text" id="input-box" name="TA_name_service" placeholder="Name"></th>
+                    <th class="invest-column">f. P.R. Telephone Authority</th>
+                    <th><input type="number" name="TA_bonds" placeholder="$" required class="input-box"></th>
+                    <th><input type="number" name="TA_notes" placeholder="$" required class="input-box"></th>
+                    <th><input type="text" name="TA_name_service" placeholder="Name" class="input-box"></th>
                 </tr>
 
-                <!-- LINE 10 -->
+                
                 <tr>
-                    <th id="invest-column">g. P.R. Industrial Development Company</th>
-                    <th><input type="number" id="input-box" name="IDC_bonds" placeholder="$" required></th>
-                    <th><input type="number" id="input-box" name="IDC_notes" placeholder="$" required></th>
-                    <th><input type="text" id="input-box" name="IDC_name_service" placeholder="Name"></th>
+                    <th class="invest-column">g. P.R. Industrial Development Company</th>
+                    <th><input type="number" name="IDC_bonds" placeholder="$" required class="input-box"></th>
+                    <th><input type="number" name="IDC_notes" placeholder="$" required class="input-box"></th>
+                    <th><input type="text" name="IDC_name_service" placeholder="Name" class="input-box"></th>
                 </tr>
 
-                <!-- LINE 11 -->
+                
                 <tr>
-                    <th id="invest-column">h. P.R. Government Development Bank</th>
-                    <th><input type="number" id="input-box" name="GDB_bonds" placeholder="$" required></th>
-                    <th><input type="number" id="input-box" name="GDB_notes" placeholder="$" required></th>
-                    <th><input type="text" id="input-box" name="GDB_name_service" placeholder="Name"></th>
+                    <th class="invest-column">h. P.R. Government Development Bank</th>
+                    <th><input type="number" name="GDB_bonds" placeholder="$" required class="input-box"></th>
+                    <th><input type="number" name="GDB_notes" placeholder="$" required class="input-box"></th>
+                    <th><input type="text" name="GDB_name_service" placeholder="Name" class="input-box"></th>
                 </tr>
 
-                <!-- LINE 12 -->
+                
                 <tr>
-                    <th id="invest-column">i. P.R. Housing Finance Corporation</th>
-                    <th><input type="number" id="input-box" name="HFC_bonds" placeholder="$" required></th>
-                    <th><input type="number" id="input-box" name="HFC_notes" placeholder="$" required></th>
-                    <th><input type="text" id="input-box" name="HFC_name_service" placeholder="Name"></th>
+                    <th class="invest-column">i. P.R. Housing Finance Corporation</th>
+                    <th><input type="number" name="HFC_bonds" placeholder="$" required class="input-box"></th>
+                    <th><input type="number" name="HFC_notes" placeholder="$" required class="input-box"></th>
+                    <th><input type="text" name="HFC_name_service" placeholder="Name" class="input-box"></th>
                 </tr>
 
-                <!-- LINE 13 -->
+                
                 <tr>
-                  <th id="invest-column"><input type="text" id="input-box" name="other" placeholder="j. Other"></th>
-                    <th><input type="number" id="input-box" name="other_bonds" placeholder="$"></th>
-                    <th><input type="number" id="input-box" name="other_notes" placeholder="$"></th>
-                    <th><input type="text" id="input-box" name="other_name_service" placeholder="Name"></th>
+                  <th class="invest-column"><input type="text" name="other" placeholder="j. Other" class="input-box"></th>
+                    <th><input type="number" name="other_bonds" placeholder="$" class="input-box"></th>
+                    <th><input type="number" name="other_notes" placeholder="$" class="input-box"></th>
+                    <th><input type="text" name="other_name_service" placeholder="Name" class="input-box"></th>
                 </tr>
 
-                <!-- LINE 14 -->
+                
                 <tr>
-                    <th id="invest-column"><input type="text" id="input-box" name="other_PC_1" placeholder="k. Other"></th>
-                    <th><input type="number" id="input-box" name="other_PC_1_bonds" placeholder="$"></th>
-                    <th><input type="number" id="input-box" name="other_PC_1_notes" placeholder="$"></th>
-                    <th><input type="text" id="input-box" name="other_PC_1_name_service" placeholder="Name"></th>
+                    <th class="invest-column"><input type="text" name="other_PC_1" placeholder="k. Other" class="input-box"></th>
+                    <th><input type="number" name="other_PC_1_bonds" placeholder="$" class="input-box"></th>
+                    <th><input type="number" name="other_PC_1_notes" placeholder="$" class="input-box"></th>
+                    <th><input type="text" name="other_PC_1_name_service" placeholder="Name" class="input-box"></th>
                 </tr>
 
-                <!-- LINE 15 -->
+                
                 <tr>
-                    <th id="invest-column"><input type="text" id="input-box" name="other_PC_2" placeholder="l. Other"></th>
-                    <th><input type="number" id="input-box" name="other_PC_2_bonds" placeholder="$"></th>
-                    <th><input type="number" id="input-box" name="other_PC_2_notes" placeholder="$"></th>
-                    <th><input type="text" id="input-box" name="other_PC_2_name_service" placeholder="Name"></th>
+                    <th class="invest-column"><input type="text" name="other_PC_2" placeholder="l. Other" class="input-box"></th>
+                    <th><input type="number" name="other_PC_2_bonds" placeholder="$" class="input-box"></th>
+                    <th><input type="number" name="other_PC_2_notes" placeholder="$" class="input-box"></th>
+                    <th><input type="text" name="other_PC_2_name_service" placeholder="Name" class="input-box"></th>
                 </tr>
 
-                <!-- LINE 16 -->
+                
                 <tr>
-                    <th id="invest-column">4. G.N.M.A. Mortgage Bank Securities</th>
-                    <th><input type="number" id="input-box" name="GNMA_bonds" placeholder="$" required></th>
-                    <th><input type="number" id="input-box" name="GNMA_notes" placeholder="$" required></th>
-                    <th><input type="text" id="input-box" name="GNMA_name_service" placeholder="Name"></th>
+                    <th class="invest-column">4. G.N.M.A. Mortgage Bank Securities</th>
+                    <th><input type="number" name="GNMA_bonds" placeholder="$" required class="input-box"></th>
+                    <th><input type="number" name="GNMA_notes" placeholder="$" required class="input-box"></th>
+                    <th><input type="text" name="GNMA_name_service" placeholder="Name" class="input-box"></th>
                 </tr>
 
-                <!-- LINE 17 -->
+                
                 <tr>
-                    <th id="invest-column"><input type="text" id="input-box" name="other5" placeholder="5. Other"></th>
-                    <th><input type="number" id="input-box" name="other5_bonds" placeholder="$"></th>
-                    <th><input type="number" id="input-box" name="other5_notes" placeholder="$"></th>
-                    <th><input type="text" id="input-box" name="other5_name_service" placeholder="Name"></th>
+                    <th class="invest-column"><input type="text" name="other5" placeholder="5. Other" class="input-box"></th>
+                    <th><input type="number" name="other5_bonds" placeholder="$" class="input-box"></th>
+                    <th><input type="number" name="other5_notes" placeholder="$" class="input-box"></th>
+                    <th><input type="text" name="other5_name_service" placeholder="Name" class="input-box"></th>
                 </tr>
             </table>
         </section>
 
-        <!-- INSTRUCTION -->
+        
         <section>
           <p id="instruction">
             &emsp;&emsp;<strong>*</strong> Please, inform under this column the par value of bonds which are not savings bonds. <br>
@@ -208,16 +208,16 @@
         <section>
           <div class="big-box-bottom">
             <div class="left-signature">
-              <input type="text" id="signature" name="signature" placeholder="Name" required></input> <!-- Signature Input -->
-              <hr> <!-- Signature Line -->
+              <input type="text" id="signature" name="signature" placeholder="Name" required> 
+              <hr> 
               <p>
                 Name of person filling the questionnaire<br>
               </p>
             </div>
 
             <div class="right-signature">
-              <input type="text" id="position" name="position" placeholder="Position" required></input> <!-- Signature Input -->
-              <hr> <!-- Signature Line -->
+              <input type="text" id="position" name="position" placeholder="Position" required> 
+              <hr> 
               <p>
                 Position<br>
               </p>
@@ -226,16 +226,16 @@
 
           <div class="big-box-bottom" id="signature-bottom">
             <div class="left-signature">
-              <input type="date" id="date" name="date" placeholder="Date" required></input> <!-- Signature Input -->
-              <hr> <!-- Signature Line -->
+              <input type="date" id="date" name="date" placeholder="Date" required> 
+              <hr> 
               <p>
                 Date<br>
               </p>
             </div>
 
             <div class="right-signature">
-              <input type="tel" id="phone" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" minlength="12" maxlength="12" name="phone" placeholder="123-456-7890" required><!-- Signature Input -->
-              <hr> <!-- Signature Line -->
+              <input type="tel" id="phone" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" minlength="12" maxlength="12" name="phone" placeholder="123-456-7890" required>
+              <hr> 
               <p>
                 Phone Number<br>
               </p>
@@ -244,7 +244,7 @@
         </section>
 
         <section class = 'submit-button-container'>
-            <input type="submit" value="SUBMIT" class="submit-button"></input>
+            <input type="submit" value="SUBMIT" class="submit-button">
         </section>
       </form>
     </main>

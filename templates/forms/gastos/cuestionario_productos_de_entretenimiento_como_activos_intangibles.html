@@ -5,30 +5,8 @@
 <link rel="stylesheet" href="{% static 'css/forms/gastos/gastos.css' %}" />
 {% endblock %}
 
-    <link rel="stylesheet" href="{% static 'css/website.css' %}" />
-
-
 {% block header %}
-<table>
-    <tr>
-        <td id="header_left">
-            JP-304 Rev.<br>
-            Junta de Planificación<br>
-            Subprograma de Análisis Económico
-        </td>
-        <td id="header_center">
-            <img src="{% static 'images/JP_poster.jpg' %}" alt="Logo JP" id="header_image"><br>
-        <b>RELACIÓN DE APORTACIONES FEDERALES APROBADAS,<br>
-            RECIBIDAS Y GASTADAS</b><br>
-            Orden Ejecutiva 12372
-        </td>
-        <td id="header_right">
-            Centro Gubernamental Roberto Sánchez Vilella<br>
-            Apartado 41119<br>
-            San Juan, Puerto Rico 00940-1119
-        </td>
-    </tr>
-</table>
+{% include "partials/_header_jp.html" with header_revision="JP-304 Rev." header_heading_line_one="RELACIÓN DE APORTACIONES FEDERALES APROBADAS," header_heading_line_two="RECIBIDAS Y GASTADAS" header_subheading="Orden Ejecutiva 12372" %}
 {% endblock %}
 
 {% block form_content %}
@@ -38,8 +16,9 @@
   <main>
     <div class="form-contenedor">      
       <br><h2>Cuestionario para Medir Productos de Entretenimiento como Activos Intangibles en las Cuentas Nacionales</h2>
-      <form method="POST" action="{% url 'web_app:Cuestionario-medir-software-bases-de-datos-como-activos-intangibles' %}"></form>
-      <form id="entretenimientoForm" class="question-box">
+      
+      <form id="entretenimientoForm" class="question-box" method="POST" action="{% url 'web_app:Cuestionario-productos-de-entretenimiento-como-activos-intangibles' %}">
+          {% csrf_token %}
         <!-- Introducción -->
         <section class="intro">
           <p>
@@ -91,7 +70,7 @@
         </fieldset>
 
         <!-- Sección II: Inversión en Productos de Entretenimiento -->
-        <fieldset class="section" id="sectionII" style="display: none;">
+        <fieldset class="section" id="sectionII" hidden>
           <legend><strong>II. Inversión en Productos de Entretenimiento</strong></legend>
 
           <div class="form-group"><br>
@@ -149,7 +128,7 @@
         </fieldset>
 
         <!-- Sección III: Recursos Humanos en la Producción -->
-        <fieldset class="section" id="sectionIII" style="display: none;">
+        <fieldset class="section" id="sectionIII" hidden>
           <legend><strong>III. Recursos Humanos en la Producción de Productos de Entretenimiento</strong></legend>
 
           <div class="form-group"><br>
@@ -181,7 +160,7 @@
         </fieldset>
 
         <!-- Sección IV: Resultados de la Inversión -->
-        <fieldset class="section" id="sectionIV" style="display: none;">
+        <fieldset class="section" id="sectionIV" hidden>
           <legend><strong>IV. Resultados de la Inversión en Productos de Entretenimiento</strong></legend>
 
           <div class="form-group"><br>
@@ -224,7 +203,7 @@
         </fieldset>
 
         <!-- Sección V: Comercialización y Distribución -->
-        <fieldset class="section" id="sectionV" style="display: none;">
+        <fieldset class="section" id="sectionV" hidden>
           <legend><strong>V. Comercialización y Distribución</strong></legend>
 
           <div class="form-group"><br>
@@ -265,7 +244,7 @@
         </fieldset>
 
         <!-- Sección VI: Gestión de los Productos de Entretenimiento -->
-        <fieldset class="section" id="sectionVI" style="display: none;">
+        <fieldset class="section" id="sectionVI" hidden>
           <legend><strong>VI. Gestión de los Productos de Entretenimiento</strong></legend>
 
           <div class="form-group"><br>
@@ -290,7 +269,7 @@
         </fieldset>
 
         <!-- Sección VII: Colaboraciones y Desarrollo Conjunto -->
-        <fieldset class="section" id="sectionVII" style="display: none;">
+        <fieldset class="section" id="sectionVII" hidden>
           <legend><strong>VII. Colaboraciones y Desarrollo Conjunto</strong></legend>
 
           <div class="form-group"><br>
@@ -301,7 +280,7 @@
             <label for="colab_no">&emsp;No</label><br>
           </div>
 
-          <div id="colab_detalle" style="display: none;"><br>
+          <div id="colab_detalle" hidden><br>
             <label><strong>22. Si respondió "Sí", ¿con quién ha colaborado principalmente?</strong></label><br>
             <input type="checkbox" id="colab_estudios" name="con_quien_colabora[]" value="Estudios de producción">
             <label for="colab_estudios">&emsp;Estudios de producción</label><br>
@@ -315,7 +294,7 @@
             <label for="colab_otro_partner">&emsp;Otros (especifique): <input type="text" id="colab_otro_texto" name="colab_otro_texto" placeholder="Especifique otro colaborador"></label><br>
           </div>
 
-          <div id="colab_tipo" style="display: none;"><br>
+          <div id="colab_tipo" hidden><br>
             <label><strong>23. ¿Qué tipo de colaboración ha realizado?</strong></label><br>
             <input type="checkbox" id="colab_coproduccion" name="tipo_colaboracion[]" value="Coproducción">
             <label for="colab_coproduccion">&emsp;Coproducción</label><br>
@@ -329,7 +308,7 @@
         </fieldset>
 
         <!-- Sección VIII: Perspectivas y Desafíos -->
-        <fieldset class="section" id="sectionVIII" style="display: none;">
+        <fieldset class="section" id="sectionVIII" hidden>
           <legend><strong>VIII. Perspectivas y Desafíos</strong></legend>
 
           <div class="form-group"><br>
@@ -360,7 +339,7 @@
         </fieldset>
 
         <!-- Sección IX: Comentarios Adicionales -->
-        <fieldset class="section" id="sectionIX" style="display: none;">
+        <fieldset class="section" id="sectionIX" hidden>
           <legend><strong>IX. Comentarios Adicionales</strong></legend>
 
           <div class="form-group"><br>
@@ -370,164 +349,19 @@
         </fieldset>
 
         <!-- Botón de envío -->
-        <div id="submitSection" style="display: none; text-align: center;">
+        <div id="submitSection" class="gastos-centered" hidden>
           <button type="submit" class="submit-button" >Submit</button>
         </div>
 
       </form>
       <!-- Mensaje de agradecimiento que se mostrará tras enviar -->
-      <div id="thankYouMessage" style="text-align: center;">
+      <div id="thankYouMessage" class="gastos-centered">
         <strong>Gracias por su participación. Sus respuestas ayudarán a mejorar la comprensión de los productos de entretenimiento como activos intangibles en las cuentas nacionales.</strong>
       </div>
     </div>
   </main>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // 1) Referencias generales
-      const form = document.getElementById('entretenimientoForm');
-      const thankYou = document.getElementById('thankYouMessage');
-      const submitSection = document.getElementById('submitSection');
-
-      // 2) Referencias a cada sección (II–IX)
-      const sectionII   = document.getElementById('sectionII');
-      const sectionIII  = document.getElementById('sectionIII');
-      const sectionIV   = document.getElementById('sectionIV');
-      const sectionV    = document.getElementById('sectionV');
-      const sectionVI   = document.getElementById('sectionVI');
-      const sectionVII  = document.getElementById('sectionVII');
-      const sectionVIII = document.getElementById('sectionVIII');
-      const sectionIX   = document.getElementById('sectionIX');
-
-      // 3) Listener para el envío del formulario (mostrar mensaje de agradecimiento)
-      form.addEventListener('submit', function(event) {
-        event.preventDefault();             // Evita el envío tradicional
-        form.style.display = 'none';        // Oculta todo el formulario
-        submitSection.style.display = 'none'; // Oculta el botón
-        thankYou.style.display = 'block';   // Muestra el mensaje de agradecimiento
-      });      
-
-      // 4) Mostrar/Ocultar Sección II según pregunta 6 (“produce_entretenimiento”)
-      document.getElementById('produce_si').addEventListener('change', function() {
-        // Si responde “Sí”, mostrar Sección II y ocultar las siguientes
-        sectionII.style.display   = 'block';
-        sectionIII.style.display  = 'none';
-        sectionIV.style.display   = 'none';
-        sectionV.style.display    = 'none';
-        sectionVI.style.display   = 'none';
-        sectionVII.style.display  = 'none';
-        sectionVIII.style.display = 'none';
-        sectionIX.style.display   = 'none';
-        submitSection.style.display = 'none';
-        thankYou.style.display    = 'none';
-      });
-
-      document.getElementById('produce_no').addEventListener('change', function() {
-        // Si responde “No”, ocultar Sección II–IX y mostrar el botón de envío
-        sectionII.style.display   = 'none';
-        sectionIII.style.display  = 'none';
-        sectionIV.style.display   = 'none';
-        sectionV.style.display    = 'none';
-        sectionVI.style.display   = 'none';
-        sectionVII.style.display  = 'none';
-        sectionVIII.style.display = 'none';
-        sectionIX.style.display   = 'none';
-        submitSection.style.display = 'block';
-        thankYou.style.display    = 'none';
-      });
-
-      // 5) Restablecer visibilidad del formulario si cambian “Sí”/“No”
-      document.getElementById('produce_si').addEventListener('change', function() {
-        form.style.display = 'block';
-      });
-      document.getElementById('produce_no').addEventListener('change', function() {
-        form.style.display = 'block';
-      });
-
-      // 6) En Sección II: cuando se ingresa monto en input “monto_total”, mostrar sección III
-      document.getElementById('monto_total').addEventListener('input', function() {
-        if (this.value.trim() !== '') {
-          sectionIII.style.display = 'block';
-        } else {
-          sectionIII.style.display = 'none';
-          // Si borran el monto, deben ocultarse también las secciones que vienen después
-          sectionIV.style.display   = 'none';
-          sectionV.style.display    = 'none';
-          sectionVI.style.display   = 'none';
-          sectionVII.style.display  = 'none';
-          sectionVIII.style.display = 'none';
-          sectionIX.style.display   = 'none';
-          submitSection.style.display = 'none';
-        }
-      });
-
-      // 7) En Sección III: al responder “personal_formacion”, habilitar sección IV
-      const formacionRadios = document.getElementsByName('personal_formacion');
-      formacionRadios.forEach(radio => {
-        radio.addEventListener('change', function() {
-          sectionIV.style.display = 'block';
-        });
-      });
-
-      // 8) En Sección IV: al marcar cualquier checkbox/radio de “resultados_obtenidos” o “registered_assets”, habilitar sección V
-      const resultadosInputs = document.querySelectorAll('#sectionIV input');
-      resultadosInputs.forEach(input => {
-        input.addEventListener('change', function() {
-          sectionV.style.display = 'block';
-        });
-      });
-
-      // 9) En Sección V: al marcar cualquier checkbox/radio de “canales_distribucion” o “derechos_explotacion” o “porc_ingresos”, habilitar sección VI
-      const distribucionInputs = document.querySelectorAll('#sectionV input');
-      distribucionInputs.forEach(input => {
-        input.addEventListener('change', function() {
-          sectionVI.style.display = 'block';
-        });
-      });
-
-      // 10) En Sección VI: al marcar cualquier checkbox/radio de “registro_contable” o “medicion_ri”, habilitar sección VII
-      const gestionInputs = document.querySelectorAll('#sectionVI input');
-      gestionInputs.forEach(input => {
-        input.addEventListener('change', function() {
-          sectionVII.style.display = 'block';
-        });
-      });
-
-      // 11) En Sección VII: al responder “colaboracion_terceros”, mostrar detalle (si “Sí”) y luego habilitar Sección VIII
-      const colaboracionRadios = document.getElementsByName('colaboracion_terceros');
-      colaboracionRadios.forEach(radio => {
-        radio.addEventListener('change', function() {
-          if (this.value === 'Sí') {
-            document.getElementById('colab_detalle').style.display = 'block';
-            document.getElementById('colab_tipo').style.display = 'block';
-          } else {
-            document.getElementById('colab_detalle').style.display = 'none';
-            document.getElementById('colab_tipo').style.display = 'none';
-          }
-          sectionVIII.style.display = 'block';
-        });
-      });
-
-      // 12) En Sección VIII: al marcar cualquier checkbox/radio de “barreras_entret” o “planes_inversion”, habilitar Sección IX y el botón de envío
-      const perspectivaInputs = document.querySelectorAll('#sectionVIII input');
-      perspectivaInputs.forEach(input => {
-        input.addEventListener('change', function() {
-          sectionIX.style.display = 'block';
-          submitSection.style.display = 'block';
-        });
-      });
-
-      // 13) Mantener ocultas por defecto las Secciones II–IX, el botón de envío y el mensaje de “Gracias”
-      sectionII.style.display   = 'none';
-      sectionIII.style.display  = 'none';
-      sectionIV.style.display   = 'none';
-      sectionV.style.display    = 'none';
-      sectionVI.style.display   = 'none';
-      sectionVII.style.display  = 'none';
-      sectionVIII.style.display = 'none';
-      sectionIX.style.display   = 'none';
-      submitSection.style.display = 'none';
-      thankYou.style.display    = 'none';
-    });
-  </script>
+{% endblock %}
+{% block jsfooter %}
+<script src="{% static 'js/forms/gastos/cuestionario_productos_entretenimiento.js' %}" defer></script>
 {% endblock %}

@@ -27,13 +27,13 @@
     </table>
 {% endblock %}
 {% block form_content %}
-  <!-- Main -->
+  
   <main>
     <form method="POST" action="{% url 'web_app:JP-304' %}">
       {% csrf_token %}
       <section class="trimester">
         Trimestre de
-        <select id="meses" name="start_month" placeholder="month" required>
+        <select name="start_month" placeholder="month" required class="meses">
           <option value="enero">enero</option>
           <option value="febrero">febrero</option>
           <option value="marzo">marzo</option>
@@ -49,7 +49,7 @@
           <option value="diciembre">diciembre</option>
         </select>
         a
-        <select id="meses" name="end_month" placeholder="month" required>
+        <select name="end_month" placeholder="month" required class="meses">
           <option value="enero">enero</option>
           <option value="febrero">febrero</option>
           <option value="marzo">marzo</option>
@@ -70,18 +70,18 @@
 
       <table>
         <tr>
-          <th id="left_box" colspan="2">Nombre de la Agencia, Corporación o Municipio: <input class="header_input"
+          <th colspan="2" class="left_box">Nombre de la Agencia, Corporación o Municipio: <input class="header_input"
               type="text" id="nombre" name="name" placeholder="Company Name" required></th>
-          <th id="right_box">Dirección: <input class="header_input" type="text" id="direccion" name="direction"
+          <th class="right_box">Dirección: <input class="header_input" type="text" id="direccion" name="direction"
               placeholder="Address" required></th>
         </tr>
         <tr>
-          <th id="left_box">Persona de Contacto: <input class="header_input" type="text" id="contacto"
+          <th class="left_box">Persona de Contacto: <input class="header_input" type="text" id="contacto"
               name="liaison_officer" placeholder="Liaison Officer" required></th>
           <th id="no_border">Título: <input class="header_input" type="text" id="title" name="title" placeholder="Title"
               required></th>
-          <th id="right_box">Teléfono: <input class="header_input" type="tel" id="telefono" name="tel"
-              pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" minlength="12" maxlength="12" name="tel" placeholder="123-456-7890"
+          <th class="right_box">Teléfono: <input class="header_input" type="tel" id="telefono" name="tel"
+              pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" minlength="12" maxlength="12" placeholder="123-456-7890"
               required></th>
         </tr>
       </table>
@@ -95,180 +95,180 @@
 
       <table>
         <tr>
-          <th id="table_header">1</th>
-          <th id="table_header">2</th>
-          <th id="table_header">3</th>
-          <th id="table_header">4</th>
-          <th id="table_header">5</th>
-          <th id="table_header">6</th>
-          <th id="table_header">7</th>
-          <th id="table_header">8</th>
-          <th id="table_header">9</th>
-          <th id="table_header">10</th>
+          <th class="table_header">1</th>
+          <th class="table_header">2</th>
+          <th class="table_header">3</th>
+          <th class="table_header">4</th>
+          <th class="table_header">5</th>
+          <th class="table_header">6</th>
+          <th class="table_header">7</th>
+          <th class="table_header">8</th>
+          <th class="table_header">9</th>
+          <th class="table_header">10</th>
         </tr>
         <tr>
-          <td id="table_header">
+          <td class="table_header">
             <p>
               Nombre de la<br>
               Agencia Federal
             </p>
           </td>
-          <td id="table_header">
+          <td class="table_header">
             <p>
               Número de<br>
               Catálogo y Título del<br>
               Programa Federal
             </p>
           </td>
-          <td id="table_header">
+          <td class="table_header">
             <p>
               "SAI<br>
               Number" (1)
             </p>
           </td>
-          <td id="table_header">
+          <td class="table_header">
             <p>
               Título del Programa<br>
               Local (2)
             </p>
           </td>
-          <td id="table_header">
+          <td class="table_header">
             <p>
               Aportación<br>
               Federal<br>
               Aprobada (3)<br>
             </p>
           </td>
-          <td id="table_header">
+          <td class="table_header">
             <p>
               Fecha de<br>
               Aprobación<br>
             </p>
           </td>
-          <td id="table_header">
+          <td class="table_header">
             <p>
               Aportación<br>
               Federal<br>
               Recibida
             </p>
           </td>
-          <td id="table_header">
+          <td class="table_header">
             <p>
               Fecha de<br>
               Recibo<br>
             </p>
           </td>
-          <td id="table_header">
+          <td class="table_header">
             <p>
               Aportación<br>
               Federal<br>
               Gastada
             </p>
           </td>
-          <td id="table_header">
+          <td class="table_header">
             <p>
               Fecha del<br>
               Gasto<br>
             </p>
         </tr>
         <tr>
-          <td> <input type="text" id="input_box_1" name="nombre_agencia_federal_1" placeholder="Company Name"
-              required></input></td>
-          <td> <input type="text" id="input_box_1" name="catalogo_federal_1" placeholder="" required></input></td>
-          <td> <input type="text" id="input_box_1" name="sai_federal_1" placeholder="" required></input></td>
-          <td> <input type="text" id="input_box_1" name="titulo_federal_1" placeholder="Title" required></input></td>
-          <td> <input type="text" id="input_box_1" name="aportacion_aprobada_federal_1" placeholder="" required></input>
+          <td> <input type="text" name="nombre_agencia_federal_1" placeholder="Company Name"
+              required class="input_box_1"></td>
+          <td> <input type="text" name="catalogo_federal_1" placeholder="" required class="input_box_1"></td>
+          <td> <input type="text" name="sai_federal_1" placeholder="" required class="input_box_1"></td>
+          <td> <input type="text" name="titulo_federal_1" placeholder="Title" required class="input_box_1"></td>
+          <td> <input type="text" name="aportacion_aprobada_federal_1" placeholder="" required class="input_box_1">
           </td>
-          <td> <input type="text" id="input_box_1" name="fecha_aprobacion_federal_1" placeholder="MM/DD/YYYY"
-              required></input></td>
-          <td> <input type="text" id="input_box_1" name="aportacion_recibida_federal_1" placeholder="" required></input>
+          <td> <input type="text" name="fecha_aprobacion_federal_1" placeholder="MM/DD/YYYY"
+              required class="input_box_1"></td>
+          <td> <input type="text" name="aportacion_recibida_federal_1" placeholder="" required class="input_box_1">
           </td>
-          <td> <input type="text" id="input_box_1" name="fecha_recibo_federal_1" placeholder="MM/DD/YYYY"
-              required></input></td>
-          <td> <input type="text" id="input_box_1" name="aportacion_gastada_federal_1" placeholder="" required></input>
+          <td> <input type="text" name="fecha_recibo_federal_1" placeholder="MM/DD/YYYY"
+              required class="input_box_1"></td>
+          <td> <input type="text" name="aportacion_gastada_federal_1" placeholder="" required class="input_box_1">
           </td>
-          <td> <input type="text" id="input_box_1" name="fecha_gasto_federal_1" placeholder="MM/DD/YYYY"
-              required></input></td>
+          <td> <input type="text" name="fecha_gasto_federal_1" placeholder="MM/DD/YYYY"
+              required class="input_box_1"></td>
         </tr>
 
         <tr>
-          <td> <input type="text" id="input_box_1" name="nombre_agencia_federal_2" placeholder="Company Name"
-              required></input></td>
-          <td> <input type="text" id="input_box_1" name="catalogo_federal_2" placeholder="" required></input></td>
-          <td> <input type="text" id="input_box_1" name="sai_federal_2" placeholder="" required></input></td>
-          <td> <input type="text" id="input_box_1" name="titulo_federal_2" placeholder="Title" required></input></td>
-          <td> <input type="text" id="input_box_1" name="aportacion_aprobada_federal_2" placeholder="" required></input>
+          <td> <input type="text" name="nombre_agencia_federal_2" placeholder="Company Name"
+              required class="input_box_1"></td>
+          <td> <input type="text" name="catalogo_federal_2" placeholder="" required class="input_box_1"></td>
+          <td> <input type="text" name="sai_federal_2" placeholder="" required class="input_box_1"></td>
+          <td> <input type="text" name="titulo_federal_2" placeholder="Title" required class="input_box_1"></td>
+          <td> <input type="text" name="aportacion_aprobada_federal_2" placeholder="" required class="input_box_1">
           </td>
-          <td> <input type="text" id="input_box_1" name="fecha_aprobacion_federal_2" placeholder="MM/DD/YYYY"
-              required></input></td>
-          <td> <input type="text" id="input_box_1" name="aportacion_recibida_federal_2" placeholder="" required></input>
+          <td> <input type="text" name="fecha_aprobacion_federal_2" placeholder="MM/DD/YYYY"
+              required class="input_box_1"></td>
+          <td> <input type="text" name="aportacion_recibida_federal_2" placeholder="" required class="input_box_1">
           </td>
-          <td> <input type="text" id="input_box_1" name="fecha_recibo_federal_2" placeholder="MM/DD/YYYY"
-              required></input></td>
-          <td> <input type="text" id="input_box_1" name="aportacion_gastada_federal_2" placeholder="" required></input>
+          <td> <input type="text" name="fecha_recibo_federal_2" placeholder="MM/DD/YYYY"
+              required class="input_box_1"></td>
+          <td> <input type="text" name="aportacion_gastada_federal_2" placeholder="" required class="input_box_1">
           </td>
-          <td> <input type="text" id="input_box_1" name="fecha_gasto_federal_2" placeholder="MM/DD/YYYY"
-              required></input></td>
+          <td> <input type="text" name="fecha_gasto_federal_2" placeholder="MM/DD/YYYY"
+              required class="input_box_1"></td>
         </tr>
 
         <tr>
-          <td> <input type="text" id="input_box_1" name="nombre_agencia_federal_3" placeholder="Company Name"
-              required></input></td>
-          <td> <input type="text" id="input_box_1" name="catalogo_federal_3" placeholder="" required></input></td>
-          <td> <input type="text" id="input_box_1" name="sai_federal_3" placeholder="" required></input></td>
-          <td> <input type="text" id="input_box_1" name="titulo_federal_3" placeholder="Title" required></input></td>
-          <td> <input type="text" id="input_box_1" name="aportacion_aprobada_federal_3" placeholder="" required></input>
+          <td> <input type="text" name="nombre_agencia_federal_3" placeholder="Company Name"
+              required class="input_box_1"></td>
+          <td> <input type="text" name="catalogo_federal_3" placeholder="" required class="input_box_1"></td>
+          <td> <input type="text" name="sai_federal_3" placeholder="" required class="input_box_1"></td>
+          <td> <input type="text" name="titulo_federal_3" placeholder="Title" required class="input_box_1"></td>
+          <td> <input type="text" name="aportacion_aprobada_federal_3" placeholder="" required class="input_box_1">
           </td>
-          <td> <input type="text" id="input_box_1" name="fecha_aprobacion_federal_3" placeholder="MM/DD/YYYY"
-              required></input></td>
-          <td> <input type="text" id="input_box_1" name="aportacion_recibida_federal_3" placeholder="" required></input>
+          <td> <input type="text" name="fecha_aprobacion_federal_3" placeholder="MM/DD/YYYY"
+              required class="input_box_1"></td>
+          <td> <input type="text" name="aportacion_recibida_federal_3" placeholder="" required class="input_box_1">
           </td>
-          <td> <input type="text" id="input_box_1" name="fecha_recibo_federal_3" placeholder="MM/DD/YYYY"
-              required></input></td>
-          <td> <input type="text" id="input_box_1" name="aportacion_gastada_federal_3" placeholder="" required></input>
+          <td> <input type="text" name="fecha_recibo_federal_3" placeholder="MM/DD/YYYY"
+              required class="input_box_1"></td>
+          <td> <input type="text" name="aportacion_gastada_federal_3" placeholder="" required class="input_box_1">
           </td>
-          <td> <input type="text" id="input_box_1" name="fecha_gasto_federal_3" placeholder="MM/DD/YYYY"
-              required></input></td>
+          <td> <input type="text" name="fecha_gasto_federal_3" placeholder="MM/DD/YYYY"
+              required class="input_box_1"></td>
         </tr>
 
         <tr>
-          <td> <input type="text" id="input_box_1" name="nombre_agencia_federal_4" placeholder="Company Name"
-              required></input></td>
-          <td> <input type="text" id="input_box_1" name="catalogo_federal_4" placeholder="" required></input></td>
-          <td> <input type="text" id="input_box_1" name="sai_federal_4" placeholder="" required></input></td>
-          <td> <input type="text" id="input_box_1" name="titulo_federal_4" placeholder="Title" required></input></td>
-          <td> <input type="text" id="input_box_1" name="aportacion_aprobada_federal_4" placeholder="" required></input>
+          <td> <input type="text" name="nombre_agencia_federal_4" placeholder="Company Name"
+              required class="input_box_1"></td>
+          <td> <input type="text" name="catalogo_federal_4" placeholder="" required class="input_box_1"></td>
+          <td> <input type="text" name="sai_federal_4" placeholder="" required class="input_box_1"></td>
+          <td> <input type="text" name="titulo_federal_4" placeholder="Title" required class="input_box_1"></td>
+          <td> <input type="text" name="aportacion_aprobada_federal_4" placeholder="" required class="input_box_1">
           </td>
-          <td> <input type="text" id="input_box_1" name="fecha_aprobacion_federal_4" placeholder="MM/DD/YYYY"
-              required></input></td>
-          <td> <input type="text" id="input_box_1" name="aportacion_recibida_federal_4" placeholder="" required></input>
+          <td> <input type="text" name="fecha_aprobacion_federal_4" placeholder="MM/DD/YYYY"
+              required class="input_box_1"></td>
+          <td> <input type="text" name="aportacion_recibida_federal_4" placeholder="" required class="input_box_1">
           </td>
-          <td> <input type="text" id="input_box_1" name="fecha_recibo_federal_4" placeholder="MM/DD/YYYY"
-              required></input></td>
-          <td> <input type="text" id="input_box_1" name="aportacion_gastada_federal_4" placeholder="" required></input>
+          <td> <input type="text" name="fecha_recibo_federal_4" placeholder="MM/DD/YYYY"
+              required class="input_box_1"></td>
+          <td> <input type="text" name="aportacion_gastada_federal_4" placeholder="" required class="input_box_1">
           </td>
-          <td> <input type="text" id="input_box_1" name="fecha_gasto_federal_4" placeholder="MM/DD/YYYY"
-              required></input></td>
+          <td> <input type="text" name="fecha_gasto_federal_4" placeholder="MM/DD/YYYY"
+              required class="input_box_1"></td>
         </tr>
 
         <tr>
-          <td> <input type="text" id="input_box_1" name="nombre_agencia_federal_5" placeholder="Company Name"
-              required></input></td>
-          <td> <input type="text" id="input_box_1" name="catalogo_federal_5" placeholder="" required></input></td>
-          <td> <input type="text" id="input_box_1" name="sai_federal_5" placeholder="" required></input></td>
-          <td> <input type="text" id="input_box_1" name="titulo_federal_5" placeholder="Title" required></input></td>
-          <td> <input type="text" id="input_box_1" name="aportacion_aprobada_federal_5" placeholder="" required></input>
+          <td> <input type="text" name="nombre_agencia_federal_5" placeholder="Company Name"
+              required class="input_box_1"></td>
+          <td> <input type="text" name="catalogo_federal_5" placeholder="" required class="input_box_1"></td>
+          <td> <input type="text" name="sai_federal_5" placeholder="" required class="input_box_1"></td>
+          <td> <input type="text" name="titulo_federal_5" placeholder="Title" required class="input_box_1"></td>
+          <td> <input type="text" name="aportacion_aprobada_federal_5" placeholder="" required class="input_box_1">
           </td>
-          <td> <input type="text" id="input_box_1" name="fecha_aprobacion_federal_5" placeholder="MM/DD/YYYY"
-              required></input></td>
-          <td> <input type="text" id="input_box_1" name="aportacion_recibida_federal_5" placeholder="" required></input>
+          <td> <input type="text" name="fecha_aprobacion_federal_5" placeholder="MM/DD/YYYY"
+              required class="input_box_1"></td>
+          <td> <input type="text" name="aportacion_recibida_federal_5" placeholder="" required class="input_box_1">
           </td>
-          <td> <input type="text" id="input_box_1" name="fecha_recibo_federal_5" placeholder="MM/DD/YYYY"
-              required></input></td>
-          <td> <input type="text" id="input_box_1" name="aportacion_gastada_federal_5" placeholder="" required></input>
+          <td> <input type="text" name="fecha_recibo_federal_5" placeholder="MM/DD/YYYY"
+              required class="input_box_1"></td>
+          <td> <input type="text" name="aportacion_gastada_federal_5" placeholder="" required class="input_box_1">
           </td>
-          <td> <input type="text" id="input_box_1" name="fecha_gasto_federal_5" placeholder="MM/DD/YYYY"
-              required></input></td>
+          <td> <input type="text" name="fecha_gasto_federal_5" placeholder="MM/DD/YYYY"
+              required class="input_box_1"></td>
         </tr>
       </table>
 
@@ -283,10 +283,10 @@
         4- Favor ver instrucciones en hoja aparte.
       </p>
 
-      <p id="page-number">PAGINA 1</p>
+      <p class="page-number">PAGINA 1</p>
   </main>
 
-  <!-- --------------------------------- Second Table --------------------------------- -->
+  
   <main id="second-table">
     <section>
       <p>
@@ -297,77 +297,77 @@
 
     <table>
       <tr>
-        <th id="table_header">1</th>
-        <th id="table_header">2</th>
-        <th id="table_header">3</th>
-        <th id="table_header">4</th>
-        <th id="table_header">5</th>
-        <th id="table_header">6</th>
-        <th id="table_header">7</th>
-        <th id="table_header">8</th>
-        <th id="table_header">9</th>
-        <th id="table_header">10</th>
+        <th class="table_header">1</th>
+        <th class="table_header">2</th>
+        <th class="table_header">3</th>
+        <th class="table_header">4</th>
+        <th class="table_header">5</th>
+        <th class="table_header">6</th>
+        <th class="table_header">7</th>
+        <th class="table_header">8</th>
+        <th class="table_header">9</th>
+        <th class="table_header">10</th>
       </tr>
       <tr>
-        <td id="table_header">
+        <td class="table_header">
           <p>
             Agencia Local que<br>
             Hace la Distribución
           </p>
         </td>
-        <td id="table_header">
+        <td class="table_header">
           <p>
             Número de<br>
             Catálogo y Título del<br>
             Programa Federal
           </p>
         </td>
-        <td id="table_header">
+        <td class="table_header">
           <p>
             Programa<br>
             Local*
           </p>
         </td>
-        <td id="table_header">
+        <td class="table_header">
           <p>
             Aportación<br>
             Federal<br>
             Aprobada
           </p>
         </td>
-        <td id="table_header">
+        <td class="table_header">
           <p>
             Fecha de<br>
             Aprobación<br>
           </p>
         </td>
-        <td id="table_header">
+        <td class="table_header">
           <p>
             Aportación<br>
             Federal<br>
             Recibida
           </p>
         </td>
-        <td id="table_header">
+        <td class="table_header">
           <p>
             Fecha de<br>
             Recibo<br>
           </p>
         </td>
-        <td id="table_header">
+        <td class="table_header">
           <p>
             Aportación<br>
             Federal<br>
             Gastada
           </p>
         </td>
-        <td id="table_header">
+        <td class="table_header">
           <p>
             Fecha de<br>
             Gasto<br>
           </p>
         </td>
-        <td id="table_header">
+        <td class="table_header">
           <p>
             Número de Cuenta del<br>
             Departamanto de Hacienda
@@ -375,68 +375,68 @@
         </td>
       </tr>
       <tr>
-        <td> <input type="text" id="input_box_1" name="agencia_local_table_box_1" placeholder=""> </input></td>
-        <td> <input type="text" id="input_box_1" name="catalogo_local_1" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="programa_local_1" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="aportacion_federal_aprobada_local_1" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="fecha_aprobacion_local_1" placeholder="MM/DD/YYYY"></input></td>
-        <td> <input type="text" id="input_box_1" name="aportacion_federal_recibida_local_1" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="fecha_recibo_local_1" placeholder="MM/DD/YYYY"></input></td>
-        <td> <input type="text" id="input_box_1" name="aportacion_federal_gastada_local_1" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="fecha_gasto_local_1" placeholder="MM/DD/YYYY"></input></td>
-        <td> <input type="text" id="input_box_1" name="numero_cuenta_local_1" placeholder=""></input></td>
+        <td> <input type="text" name="agencia_local_table_box_1" placeholder="" class="input_box_1"> </td>
+        <td> <input type="text" name="catalogo_local_1" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="programa_local_1" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="aportacion_federal_aprobada_local_1" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="fecha_aprobacion_local_1" placeholder="MM/DD/YYYY" class="input_box_1"></td>
+        <td> <input type="text" name="aportacion_federal_recibida_local_1" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="fecha_recibo_local_1" placeholder="MM/DD/YYYY" class="input_box_1"></td>
+        <td> <input type="text" name="aportacion_federal_gastada_local_1" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="fecha_gasto_local_1" placeholder="MM/DD/YYYY" class="input_box_1"></td>
+        <td> <input type="text" name="numero_cuenta_local_1" placeholder="" class="input_box_1"></td>
       </tr>
 
       <tr>
-        <td> <input type="text" id="input_box_1" name="agencia_local_table_box_2" placeholder=""> </input></td>
-        <td> <input type="text" id="input_box_1" name="catalogo_local_2" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="programa_local_2" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="aportacion_federal_aprobada_local_2" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="fecha_aprobacion_local_2" placeholder="MM/DD/YYYY"></input></td>
-        <td> <input type="text" id="input_box_1" name="aportacion_federal_recibida_local_2" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="fecha_recibo_local_2" placeholder="MM/DD/YYYY"></input></td>
-        <td> <input type="text" id="input_box_1" name="aportacion_federal_gastada_local_2" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="fecha_gasto_local_2" placeholder="MM/DD/YYYY"></input></td>
-        <td> <input type="text" id="input_box_1" name="numero_cuenta_local_2" placeholder=""></input></td>
+        <td> <input type="text" name="agencia_local_table_box_2" placeholder="" class="input_box_1"> </td>
+        <td> <input type="text" name="catalogo_local_2" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="programa_local_2" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="aportacion_federal_aprobada_local_2" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="fecha_aprobacion_local_2" placeholder="MM/DD/YYYY" class="input_box_1"></td>
+        <td> <input type="text" name="aportacion_federal_recibida_local_2" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="fecha_recibo_local_2" placeholder="MM/DD/YYYY" class="input_box_1"></td>
+        <td> <input type="text" name="aportacion_federal_gastada_local_2" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="fecha_gasto_local_2" placeholder="MM/DD/YYYY" class="input_box_1"></td>
+        <td> <input type="text" name="numero_cuenta_local_2" placeholder="" class="input_box_1"></td>
       </tr>
 
       <tr>
-        <td> <input type="text" id="input_box_1" name="agencia_local_table_box_3" placeholder=""> </input></td>
-        <td> <input type="text" id="input_box_1" name="catalogo_local_3" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="programa_local_3" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="aportacion_federal_aprobada_local_3" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="fecha_aprobacion_local_3" placeholder="MM/DD/YYYY"></input></td>
-        <td> <input type="text" id="input_box_1" name="aportacion_federal_recibida_local_3" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="fecha_recibo_local_3" placeholder="MM/DD/YYYY"></input></td>
-        <td> <input type="text" id="input_box_1" name="aportacion_federal_gastada_local_3" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="fecha_gasto_local_3" placeholder="MM/DD/YYYY"></input></td>
-        <td> <input type="text" id="input_box_1" name="numero_cuenta_local_3" placeholder=""></input></td>
+        <td> <input type="text" name="agencia_local_table_box_3" placeholder="" class="input_box_1"> </td>
+        <td> <input type="text" name="catalogo_local_3" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="programa_local_3" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="aportacion_federal_aprobada_local_3" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="fecha_aprobacion_local_3" placeholder="MM/DD/YYYY" class="input_box_1"></td>
+        <td> <input type="text" name="aportacion_federal_recibida_local_3" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="fecha_recibo_local_3" placeholder="MM/DD/YYYY" class="input_box_1"></td>
+        <td> <input type="text" name="aportacion_federal_gastada_local_3" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="fecha_gasto_local_3" placeholder="MM/DD/YYYY" class="input_box_1"></td>
+        <td> <input type="text" name="numero_cuenta_local_3" placeholder="" class="input_box_1"></td>
       </tr>
 
       <tr>
-        <td> <input type="text" id="input_box_1" name="agencia_local_table_box_4" placeholder=""> </input></td>
-        <td> <input type="text" id="input_box_1" name="catalogo_local_4" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="programa_local_4" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="aportacion_federal_aprobada_local_4" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="fecha_aprobacion_local_4" placeholder="MM/DD/YYYY"></input></td>
-        <td> <input type="text" id="input_box_1" name="aportacion_federal_recibida_local_4" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="fecha_recibo_local_4" placeholder="MM/DD/YYYY"></input></td>
-        <td> <input type="text" id="input_box_1" name="aportacion_federal_gastada_local_4" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="fecha_gasto_local_4" placeholder="MM/DD/YYYY"></input></td>
-        <td> <input type="text" id="input_box_1" name="numero_cuenta_local_4" placeholder=""></input></td>
+        <td> <input type="text" name="agencia_local_table_box_4" placeholder="" class="input_box_1"> </td>
+        <td> <input type="text" name="catalogo_local_4" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="programa_local_4" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="aportacion_federal_aprobada_local_4" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="fecha_aprobacion_local_4" placeholder="MM/DD/YYYY" class="input_box_1"></td>
+        <td> <input type="text" name="aportacion_federal_recibida_local_4" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="fecha_recibo_local_4" placeholder="MM/DD/YYYY" class="input_box_1"></td>
+        <td> <input type="text" name="aportacion_federal_gastada_local_4" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="fecha_gasto_local_4" placeholder="MM/DD/YYYY" class="input_box_1"></td>
+        <td> <input type="text" name="numero_cuenta_local_4" placeholder="" class="input_box_1"></td>
       </tr>
 
       <tr>
-        <td> <input type="text" id="input_box_1" name="agencia_local_table_box_5" placeholder=""> </input></td>
-        <td> <input type="text" id="input_box_1" name="catalogo_local_5" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="programa_local_5" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="aportacion_federal_aprobada_local_5" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="fecha_aprobacion_local_5" placeholder="MM/DD/YYYY"></input></td>
-        <td> <input type="text" id="input_box_1" name="aportacion_federal_recibida_local_5" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="fecha_recibo_local_5" placeholder="MM/DD/YYYY"></input></td>
-        <td> <input type="text" id="input_box_1" name="aportacion_federal_gastada_local_5" placeholder=""></input></td>
-        <td> <input type="text" id="input_box_1" name="fecha_gasto_local_5" placeholder="MM/DD/YYYY"></input></td>
-        <td> <input type="text" id="input_box_1" name="numero_cuenta_local_5" placeholder=""></input></td>
+        <td> <input type="text" name="agencia_local_table_box_5" placeholder="" class="input_box_1"> </td>
+        <td> <input type="text" name="catalogo_local_5" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="programa_local_5" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="aportacion_federal_aprobada_local_5" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="fecha_aprobacion_local_5" placeholder="MM/DD/YYYY" class="input_box_1"></td>
+        <td> <input type="text" name="aportacion_federal_recibida_local_5" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="fecha_recibo_local_5" placeholder="MM/DD/YYYY" class="input_box_1"></td>
+        <td> <input type="text" name="aportacion_federal_gastada_local_5" placeholder="" class="input_box_1"></td>
+        <td> <input type="text" name="fecha_gasto_local_5" placeholder="MM/DD/YYYY" class="input_box_1"></td>
+        <td> <input type="text" name="numero_cuenta_local_5" placeholder="" class="input_box_1"></td>
       </tr>
     </table>
 
@@ -452,59 +452,59 @@
     </p>
 
     <section class='submit-button-container'>
-      <input type="submit" value="SUBMIT" class="submit-button"></input>
+      <input type="submit" value="SUBMIT" class="submit-button">
     </section>
     </form>
 
-    <p id="page-number">PAGINA 2</p>
+    <p class="page-number">PAGINA 2</p>
   </main>
 
   <main id="instruction-page">
-    <p class="instruction-header" id="center_text">
+    <p class="instruction-header center_text">
       INSTRUCCIONES PARA LLENAR EL FORMULARIO JP-304<br>
       (Relación de Aportaciones Federales Aprobadas, Recibidas y Gastadas)
     </p>
 
     <table>
       <tr>
-        <th id="center_text">PAGINA 1 :</th>
-        <th id="left_text_title">Aportaciones federales directas</th>
+        <th class="center_text">PAGINA 1 :</th>
+        <th class="left_text_title">Aportaciones federales directas</th>
       </tr>
       <tr>
-        <th id="center_text">
+        <th class="center_text">
           Columna 1 :
         </th>
-        <th colspan="2" id="left_text_title">Nombre de la agencia federal</th>
+        <th colspan="2" class="left_text_title">Nombre de la agencia federal</th>
       </tr>
       <tr>
-        <th id="center_text"></th>
-        <th colspan="2" id="left_text">
+        <th class="center_text"></th>
+        <th colspan="2" class="left_text">
           Indique el nombre de la agencia federal de la cual se recibe directamente la aportación.
           Este es el caso en que no media el gobierno estatal o alguna de sus dependencias
         </th>
       </tr>
       <tr>
-        <th id="center_text">
+        <th class="center_text">
           Columna 2 :
         </th>
-        <th colspan="2" id="left_text_title">Número de catálogo y título del programa federal</th>
+        <th colspan="2" class="left_text_title">Número de catálogo y título del programa federal</th>
       </tr>
       <tr>
-        <th id="center_text"></th>
-        <th colspan="2" id="left_text">Indique el número de la agencia federal de la cual se recibe directamente la
+        <th class="center_text"></th>
+        <th colspan="2" class="left_text">Indique el número de la agencia federal de la cual se recibe directamente la
           aportación.<br>
           "Calaloge of Federal Domestic Assistance". En caso de que el programa no tenga número<br>
           de catálogo, informe el número y título de la Ley Federal que creó el programa. Por ejemplo</th>
       </tr>
       <tr>
-        <th id="center_text"></th>
-        <th id="center_text">
+        <th class="center_text"></th>
+        <th class="center_text">
           Número:<br><br>
           14,156<br>
           10,551<br>
           Ley 393
         </th>
-        <th id="center_text">
+        <th class="center_text">
           Título:<br><br>
           Sección 8, Subsidio de Renta<br>
           Asistencia Nutricional (PAN)<br>
@@ -512,43 +512,43 @@
         </th>
       </tr>
       <tr>
-        <th id="center_text">
+        <th class="center_text">
           Columna 3 :
         </th>
-        <th colspan="2" id="left_text_title">"SAI Number"</th>
+        <th colspan="2" class="left_text_title">"SAI Number"</th>
       </tr>
       <tr>
-        <th id="center_text"></th>
-        <th colspan="2" id="left_text">
+        <th class="center_text"></th>
+        <th colspan="2" class="left_text">
           Escriba el número de identificación de la propuesta para fondos federales, procesada a
           través de la Oficina de Propuestas Federales, Junta de Planificación.
         </th>
       </tr>
       <tr>
-        <th id="center_text">
+        <th class="center_text">
           Columna 4 :
         </th>
-        <th colspan="2" id="left_text_title">
+        <th colspan="2" class="left_text_title">
           Título del programa local
         </th>
       </tr>
       <tr>
-        <th id="center_text"></th>
-        <th colspan="2" id="left_text">
+        <th class="center_text"></th>
+        <th colspan="2" class="left_text">
           Indique el nombre del proyecto local bajo el cual se recibe la aportación federal.
         </th>
       </tr>
       <tr>
-        <th id="center_text">
+        <th class="center_text">
           Columna 5 :
         </th>
-        <th colspan="2" id="left_text_title">
+        <th colspan="2" class="left_text_title">
           Aportación federal aprobada (Por año fiscal)
         </th>
       </tr>
       <tr>
-        <th id="center_text"></th>
-        <th colspan="2" id="left_text">
+        <th class="center_text"></th>
+        <th colspan="2" class="left_text">
           Informe la cantidad de fondos aprobados para su agencia, corporación y/o municipio para
           cada programa federal durante el periodo de tiempo que cubre este informe. Si su
           agencia, corporación y/o municipio recibe una aportación total para todo un año, informe la
@@ -558,31 +558,31 @@
         </th>
       </tr>
       <tr>
-        <th id="center_text">
+        <th class="center_text">
           Columna 6 :
         </th>
-        <th colspan="2" id="left_text_title">
+        <th colspan="2" class="left_text_title">
           Fecha de aprobación (MM/DD/YYYY)
         </th>
       </tr>
       <tr>
-        <th id="center_text"></th>
-        <th colspan="2" id="left_text">
+        <th class="center_text"></th>
+        <th colspan="2" class="left_text">
           Indique la fecha de aprobación de los fondos y el "Federal Grant Identification" asignado a
           dicha aprobación.
         </th>
       </tr>
       <tr>
-        <th id="center_text">
+        <th class="center_text">
           Columna 7 :
         </th>
-        <th colspan="2" id="left_text_title">
+        <th colspan="2" class="left_text_title">
           Aportación federal recibida
         </th>
       </tr>
       <tr>
-        <th id="center_text"></th>
-        <th colspan="2" id="left_text">
+        <th class="center_text"></th>
+        <th colspan="2" class="left_text">
           Indique las aportaciones federales recibidas durante el periodo de tiempo que cubre este
           informe (trimestre). No incluya aportaciones recibidas en periodods anteriores. En el caso
           en que recibe fondos de años fiscales anteriores, indique en las columnas 5 y 6, la cantidad
@@ -590,30 +590,30 @@
         </th>
       </tr>
       <tr>
-        <th id="center_text">
+        <th class="center_text">
           Columna 8 :
         </th>
-        <th colspan="2" id="left_text_title">
+        <th colspan="2" class="left_text_title">
           Fecha de recibo (MM/DD/YYYY)
         </th>
       </tr>
       <tr>
-        <th id="center_text"></th>
-        <th colspan="2" id="left_text">
+        <th class="center_text"></th>
+        <th colspan="2" class="left_text">
           Indique la fecha exacta en que la agencia, corporación y/o municipio recibió los fondos
           federales.
       </tr>
       <tr>
-        <th id="center_text">
+        <th class="center_text">
           Columna 9 :
         </th>
-        <th colspan="2" id="left_text_title">
+        <th colspan="2" class="left_text_title">
           Aportación federal gastada
         </th>
       </tr>
       <tr>
-        <th id="center_text"></th>
-        <th colspan="2" id="left_text">
+        <th class="center_text"></th>
+        <th colspan="2" class="left_text">
           Indique la cantidad gastada si ésta es diferente a la cantidad recibida, (Se presume que en
           la mayoría de los casos la cantidad aprobada no es igual a la recibida y que esta última no
           necesariamente es igual a la gastada). Si el gasto corresponde a fondos recibidos de la
@@ -622,16 +622,16 @@
         </th>
       </tr>
       <tr>
-        <th id="center_text">
+        <th class="center_text">
           Columna 10 :
         </th>
-        <th colspan="2" id="left_text_title">
+        <th colspan="2" class="left_text_title">
           Fecha de gasto (MM/DD/YYYY)
         </th>
       </tr>
       <tr>
-        <th id="center_text"></th>
-        <th colspan="2" id="left_text">
+        <th class="center_text"></th>
+        <th colspan="2" class="left_text">
           Indique en esta columna la fecha exacta en que se efectuó el gasto.
         </th>
       </tr>
@@ -642,31 +642,31 @@
       </tr>
 
       <tr>
-        <th id="center_text">
+        <th class="center_text">
           PAGINA 2 :
         </th>
-        <th id="left_text_title">
+        <th class="left_text_title">
           Aportaciones federales a través de agencias locales
         </th>
       </tr>
       <tr>
-        <th id="center_text"></th>
-        <th id="left_text">
+        <th class="center_text"></th>
+        <th class="left_text">
           Aquellas aportaciones que contabiliza el Deparatmento de Hacienda y/o proceden de otras
           agencias estatales.
         </th>
       </tr>
       <tr>
-        <th id="center_text">
+        <th class="center_text">
           Columna 1 :
         </th>
-        <th id="left_text_title">
+        <th class="left_text_title">
           Agencia local que hace la distribución
         </th>
       </tr>
       <tr>
-        <th id="center_text"></th>
-        <th id="left_text">
+        <th class="center_text"></th>
+        <th class="left_text">
           Se refiere a agencias como: Administración de Servicios Munifipales, Oficina de
           Oportunidades Económicas y otras agencias quienes actúan como intermediarias en la
           distribución de algunos fondos federales a otras agencias gubernamentales, corporaciones
@@ -674,128 +674,128 @@
         </th>
       </tr>
       <tr>
-        <th id="center_text">
+        <th class="center_text">
           Columna 2 :
         </th>
-        <th id="left_text_title">
+        <th class="left_text_title">
           Número de catálogo y título del programa federal (F1)
         </th>
       </tr>
       <tr>
-        <th id="center_text"></th>
-        <th id="left_text">
+        <th class="center_text"></th>
+        <th class="left_text">
           Igual a Columna 2 de la página 1.
         </th>
       </tr>
       <tr>
-        <th id="center_text">
+        <th class="center_text">
           Columna 3 :
         </th>
-        <th id="left_text_title">
+        <th class="left_text_title">
           Programa local
         </th>
       </tr>
       <tr>
-        <th id="center_text"></th>
-        <th id="left_text">
+        <th class="center_text"></th>
+        <th class="left_text">
           Indique el nombre del proyecto local bajo el cual se recibe la aportación federal.
         </th>
       </tr>
       <tr>
-        <th id="center_text">
+        <th class="center_text">
           Columna 4 :
         </th>
-        <th id="left_text_title">
+        <th class="left_text_title">
           Aportación federal aprobada
         </th>
       </tr>
       <tr>
-        <th id="center_text"></th>
-        <th id="left_text">
+        <th class="center_text"></th>
+        <th class="left_text">
           Igual a Columna 5 de la página 1.
         </th>
       </tr>
       <tr>
-        <th id="center_text">
+        <th class="center_text">
           Columna 5 :
         </th>
-        <th id="left_text_title">
+        <th class="left_text_title">
           Fecha de aprobación (MM/DD/YYYY)
         </th>
       </tr>
       <tr>
-        <th id="center_text"></th>
-        <th id="left_text">
+        <th class="center_text"></th>
+        <th class="left_text">
           Igual a Columna 6 de la página 1.
         </th>
       </tr>
       <tr>
-        <th id="center_text">
+        <th class="center_text">
           Columna 6 :
         </th>
-        <th id="left_text_title">
+        <th class="left_text_title">
           Aportación federal recibida
         </th>
       </tr>
       <tr>
-        <th id="center_text"></th>
-        <th id="left_text">
+        <th class="center_text"></th>
+        <th class="left_text">
           Igual a Columna 7 de la página 1.
         </th>
       </tr>
       <tr>
-        <th id="center_text">
+        <th class="center_text">
           Columna 7 :
         </th>
-        <th id="left_text_title">
+        <th class="left_text_title">
           Fecha de recibo (MM/DD/YYYY)
         </th>
       </tr>
       <tr>
-        <th id="center_text"></th>
-        <th id="left_text">
+        <th class="center_text"></th>
+        <th class="left_text">
           Igual a Columna 8 de la página 1.
         </th>
       </tr>
       <tr>
-        <th id="center_text">
+        <th class="center_text">
           Columna 8 :
         </th>
-        <th id="left_text_title">
+        <th class="left_text_title">
           Aportación federal gastada
         </th>
       </tr>
       <tr>
-        <th id="left_text"></th>
-        <th id="left_text">
+        <th class="left_text"></th>
+        <th class="left_text">
           Igual a Columna 9 de la página 1.
         </th>
       </tr>
       <tr>
-        <th id="center_text">
+        <th class="center_text">
           Columna 9 :
         </th>
-        <th id="left_text_title">
+        <th class="left_text_title">
           Fecha de gasto (MM/DD/YYYY)
         </th>
       </tr>
       <tr>
-        <th id="center_text"></th>
-        <th id="left_text">
+        <th class="center_text"></th>
+        <th class="left_text">
           Igual a Columna 10 de la página 1.
         </th>
       </tr>
       <tr>
-        <th id="center_text">
+        <th class="center_text">
           Columna 10 :
         </th>
-        <th id="left_text_title">
+        <th class="left_text_title">
           Número de cuenta del Departamento de Hacienda
         </th>
       </tr>
       <tr>
-        <th id="center_text"></th>
-        <th id="left_text">
+        <th class="center_text"></th>
+        <th class="left_text">
           Según aparece en la transacción de fondos.
         </th>
       </tr>

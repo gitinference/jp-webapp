@@ -42,36 +42,35 @@
                     <th rowspan="4">NOMBRE DEL AGENTE CORREDOR** QUE LE DA SERVICIOS EN P.R.</th>
                 </tr>
                 
-                <!-- Line 1 -->
+                
                 <tr>
-                    <tr>
                     <th>Bonos*</th>
                     <th>Pagarés</th>
-                </tr></tr>
-
-                <!-- Line 2 -->
-                <tr>
-                    <th>
-                        <select id="quater_select"name="dropdown_fiscal_year_1">
-                            <option value="">Select Trimester</option>
-                            <option value="Q1-(Jan-Mar)">Q1-(Jan-Mar)</option>
-                            <option value="Q2-(Apr-Jun)">Q2-(Apr-Jun)</option>
-                            <option value="Q3-(Jul-Sep)">Q3-(Jul-Sep)</option>
-                            <option value="Q4-(Oct-Dec)">Q4-(Oct-Dec)</option>
-                        </select>
-                        <input id="year" type="number" name="year_bono1" required min="1000" max="9999" placeholder="Year" required></th>
-                    <th> 
-                        <select id="quater_select"name="dropdown_fiscal_year_2">
-                            <option value="">Select Trimester</option>
-                            <option value="Q1-(Jan-Mar)">Q1-(Jan-Mar)</option>
-                            <option value="Q2-(Apr-Jun)">Q2-(Apr-Jun)</option>
-                            <option value="Q3-(Jul-Sep)">Q3-(Jul-Sep)</option>
-                            <option value="Q4-(Oct-Dec)">Q4-(Oct-Dec)</option>
-                        </select>
-                        <input id="year" type="number" name="year_bono2" required min="1000" max="9999" placeholder="Year" required></th>
                 </tr>
 
-                <!-- Line 3 -->
+                
+                <tr>
+                    <th>
+                        <select name="dropdown_fiscal_year_1" class="quater_select">
+                            <option value="">Select Trimester</option>
+                            <option value="Q1-(Jan-Mar)">Q1-(Jan-Mar)</option>
+                            <option value="Q2-(Apr-Jun)">Q2-(Apr-Jun)</option>
+                            <option value="Q3-(Jul-Sep)">Q3-(Jul-Sep)</option>
+                            <option value="Q4-(Oct-Dec)">Q4-(Oct-Dec)</option>
+                        </select>
+                        <input type="number" name="year_bono1" required min="1000" max="9999" placeholder="Year" class="year"></th>
+                    <th> 
+                        <select name="dropdown_fiscal_year_2" class="quater_select">
+                            <option value="">Select Trimester</option>
+                            <option value="Q1-(Jan-Mar)">Q1-(Jan-Mar)</option>
+                            <option value="Q2-(Apr-Jun)">Q2-(Apr-Jun)</option>
+                            <option value="Q3-(Jul-Sep)">Q3-(Jul-Sep)</option>
+                            <option value="Q4-(Oct-Dec)">Q4-(Oct-Dec)</option>
+                        </select>
+                        <input type="number" name="year_bono2" required min="1000" max="9999" placeholder="Year" class="year"></th>
+                </tr>
+
+                
                 <tr>
                     <td>1. Gobierno del E.L.A.</td>
                     <td><input type="number" name="ELA_bono" placeholder="$" required></td>
@@ -79,7 +78,7 @@
                     <td><input type="text" name="ELA_agente" placeholder="Nombre del Agente" required></td>
                 </tr>
                 
-                <!-- Line 4 -->
+                
                 <tr>
                     <td>2. Gobierno Municipales</td>
                     <td><input type="number" name="municipio_bono" placeholder="$" required></td>
@@ -87,7 +86,7 @@
                     <td><input type="text" name="municipio_agente" placeholder="Nombre del Agente" required></td>
                 </tr>
                 
-                <!-- Line 5 -->
+                
                 <tr>
                     <td>3. Corporaciones Públicas</td>
                     <td><input type="number" name="corp_publicas_bono" placeholder="$" required></td>
@@ -95,7 +94,7 @@
                     <td><input type="text" name="corp_publicas_agente" placeholder="Nombre del Agente" required></td>
                 </tr>
 
-                <!-- Line 6 -->
+                
                 <tr>
                     <td>&emsp;a. Autoridad de Energía <br>
                         &emsp;&emsp;Eléctrica</td>
@@ -104,7 +103,7 @@
                     <td><input type="text" name="AEE_agente" placeholder="Nombre del Agente" required></td>
                 </tr>
 
-                <!-- Line 7 -->
+                
                 <tr>
                     <td>&emsp;b. Autoridad de <br>
                         &emsp;&emsp;Carreteras</td>
@@ -113,7 +112,7 @@
                     <td><input type="text" name="Acarreteras_agente" placeholder="Nombre del Agente" required></td>
                 </tr>
 
-                <!-- Line 8 -->
+                
                 <tr>
                     <td>&emsp;c. Autoridad de <br>
                         &emsp;&emsp;Acueductos y <br>
@@ -123,7 +122,7 @@
                     <td><input type="text" name="AAA_agente" placeholder="Nombre del Agente" required></td>
                 </tr>
 
-                <!-- Line 9 -->
+                
                 <tr>
                     <td>&emsp;d. Autoridad de Edificios <br>
                         &emsp;&emsp;Públicos</td>
@@ -132,7 +131,7 @@
                     <td><input type="text" name="AEP_agente" placeholder="Nombre del Agente" required></td>
                 </tr>
 
-                <!-- Line 10 -->
+                
                 <tr>
                     <td>&emsp;e. Autoridad de los <br>
                         &emsp;&emsp;Puertos</td>
@@ -141,7 +140,7 @@
                     <td><input type="text" name="AP_agente" placeholder="Nombre del Agente" required></td>
                 </tr>
 
-                <!-- Line 11 -->
+                
                 <tr>
                     <td>&emsp;f.Autoridad de Teléfonos</td>
                     <td><input type="number" name="AT_bono" placeholder="$" required></td>
@@ -149,7 +148,7 @@
                     <td><input type="text" name="AT_agente" placeholder="Nombre del Agente" required></td>
                 </tr>
 
-                <!-- Line 12 -->
+                
                 <tr>
                     <td>&emsp;g. Compañía de Fomento <br>
                         &emsp;&emsp;Industrial</td>
@@ -158,7 +157,7 @@
                     <td><input type="text" name="CFI_agente" placeholder="Nombre del Agente" required></td>
                 </tr>
 
-                <!-- Line 13 -->
+                
                 <tr>
                     <td>&emsp;h. Banco Gubernamental <br>
                         &emsp;&emsp;de Fomento</td>
@@ -167,7 +166,7 @@
                     <td><input type="text" name="BGF_agente" placeholder="Nombre del Agente" required></td>
                 </tr>
 
-                <!-- Line 14 -->
+                
                 <tr>
                     <td>&emsp;i. Corp. para el <br>
                         &emsp;&emsp;Financiamineto de <br>
@@ -177,7 +176,7 @@
                     <td><input type="text" name="CFV_agente" placeholder="Nombre del Agente" required></td>
                 </tr>
 
-                <!-- Line 15 -->
+                
                 <tr>
                     <td>&emsp;j. Otros (especifíque)</td>
                     <td></td>
@@ -185,7 +184,7 @@
                     <td></td>
                 </tr>
 
-                <!-- Line 16 -->
+                
                 <tr>
                     <td><input type="text" name="otherk_title" placeholder="k. Otro"></td>
                     <td><input type="number" name="otherk_bono" placeholder="$"></td>
@@ -193,7 +192,7 @@
                     <td><input type="text" name="otherk_agente" placeholder="Nombre del Agente"></td>
                 </tr>
 
-                <!-- Line 17 -->
+                
                 <tr>
                     <td><input type="text" name="otherl_title" placeholder="l. Otro"></td>
                     <td><input type="number" name="otherl_bono" placeholder="$"></td>
@@ -201,7 +200,7 @@
                     <td><input type="text" name="otherl_agente" placeholder="Nombre del Agente"></td>
                 </tr>
 
-                <!-- Line 18 -->
+                
                 <tr>
                     <td><input type="text" name="otherm_title" placeholder="m. Otro"></td>
                     <td><input type="number" name="otherm_bono" placeholder="$"></td>
@@ -217,43 +216,41 @@
         <br>
         <br>
     <main>
-        <!-- Segunda Tabla -->
+        
         <section class="divider-container">
             <table>
 
-                <!-- Line 1 -->
+                
                 <tr>
                     <th rowspan="2">Partida</th>
                     <th rowspan="2">
-                        <select id="quater_select"name="dropdown_fiscal_year_3">
+                        <select name="dropdown_fiscal_year_3" class="quater_select">
                         <option value="">Select Trimester</option>
                         <option value="Q1-(Jan-Mar)">Q1-(Jan-Mar)</option>
                         <option value="Q2-(Apr-Jun)">Q2-(Apr-Jun)</option>
                         <option value="Q3-(Jul-Sep)">Q3-(Jul-Sep)</option>
                         <option value="Q4-(Oct-Dec)">Q4-(Oct-Dec)</option>
                         </select>
-                        <input id="year" type="number" name="year_balance1" required min="1000" max="9999" placeholder="Year">
+                        <input type="number" name="year_balance1" required min="1000" max="9999" placeholder="Year" class="year">
                     </th>
                     <th rowspan="2">Nombre del Agente que le da Servicios</th>
                 </tr>
 
-                <!-- Line 2 -->
+                
                 <tr>
-                    <tr>
                         <td>4.Hipotecas sobre hogares:</td>
                         <td></td>
                         <td></td>
                     </tr>
-                </tr>
 
-                <!-- Line 3 -->
+                
                 <tr>
                     <td>&emsp;a. Garantizadas por la F.H.A.</td>
                     <td><input type="number" name="FHA_balance" placeholder="$"></td>
                     <td><input type="text" name="FHA_agente" placeholder="Nombre del Agente"></td>
                 </tr>
 
-                <!-- Line 4 -->
+                
                 <tr>
                     <td>&emsp;b. Garantizadas por Administración <br>
                         &emsp;&emsp;de Veteranos</td>
@@ -261,14 +258,14 @@
                     <td><input type="text" name="GAV_agente" placeholder="Nombre del Agente"></td>
                 </tr>
 
-                <!-- Line 5 -->
+                
                 <tr>
                     <td>&emsp;c. Convencionales</td>
                     <td><input type="number" name="convencionales_balance" placeholder="$"></td>
                     <td><input type="text" name="convencionales_agente" placeholder="Nombre del Agente"></td>
                 </tr>
 
-                <!-- Line 6 -->
+                
                 <tr>
                     <td>&emsp;d. En participación con otras <br>
                         &emsp;&emsp;Instituciones</td>
@@ -276,28 +273,28 @@
                     <td><input type="text" name="otras_instituciones_agente" placeholder="Nombre del Agente"></td>
                 </tr>
 
-                <!-- Line 7 -->
+                
                 <tr>
                     <td>5. Otros préstamos hipotecarios</td>
                     <td><input type="number" name="prestamos_hipo_balance" placeholder="$"></td>
                     <td><input type="text" name="prestamos_hipo_agente" placeholder="Nombre del Agente"></td>
                 </tr>
 
-                <!-- Line 8 -->
+                
                 <tr>
                     <td>6. Préstamos comerciales e industriales</td>
                     <td><input type="number" name="prestamos_comerciales_industriales_balance" placeholder="$"></td>
                     <td><input type="text" name="prestamos_comerciales_industriales_agente" placeholder="Nombre del Agente"></td>
                 </tr>
 
-                <!-- Line 9 -->
+                
                 <tr>
                     <td>7. Préstamos sobre pólizas</td>
                     <td><input type="number" name="prestamos_poliza_balance" placeholder="$"></td>
                     <td><input type="text" name="prestamos_poliza_agente" placeholder="Nombre del Agente"></td>
                 </tr>
                 
-                <!-- Line 10 -->
+                
                 <tr>
                     <td>8. Reservas acumuladas sobre pólizas de <br>
                         &emsp;seguros</td>
@@ -305,7 +302,7 @@
                     <td><input type="text" name="reservas_poliza_agente" placeholder="Nombre del Agente"></td>
                 </tr>
 
-                <!-- Line 11 -->
+                
                 <tr>
                     <td>9. Dividendos acumulados sobre pólizas de 
                         &emsp;seguros</td>
@@ -321,24 +318,24 @@
         <section>
             <div class="big-box-bottom">
               <div class="left-signature">
-                <input id="signature" name="nombre_firma" placeholder="Firma" required></input> <!-- Signature Input -->
-                <hr> <!-- Signature Line -->
+                <input id="signature" name="nombre_firma" placeholder="Firma" required> 
+                <hr> 
                 <p>
                   Nombre de la firma:
                 </p>
               </div>
 
               <div class="center-signature">
-                <input id="phone" name="phone" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" minlength="12" maxlength="12" name="phone" placeholder="123-456-7890" required></input> <!-- Signature Input -->
-                <hr> <!-- Signature Line -->
+                <input id="phone" name="phone" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" minlength="12" maxlength="12" placeholder="123-456-7890" required> 
+                <hr> 
                 <p>
                   Número de Teléfono:
                 </p>
               </div>
   
               <div class="right-signature">
-                <input id="position" name="nombre_persona" placeholder="Persona Autorizada" required></input> <!-- Signature Input -->
-                <hr> <!-- Signature Line -->
+                <input id="position" name="nombre_persona" placeholder="Persona Autorizada" required> 
+                <hr> 
                 <p>
                   Nombre de la persona autorizada:
                 </p>
@@ -347,8 +344,8 @@
           </section>
 
         <section class = 'submit-button-container'>
-          <input type="submit" value="SUBMIT" class="submit-button"></input>
+          <input type="submit" value="SUBMIT" class="submit-button">
         </section>
-      <form>
+      </form>
     </main>
 {% endblock %}

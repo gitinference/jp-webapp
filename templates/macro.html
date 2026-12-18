@@ -20,13 +20,15 @@
         <link rel="stylesheet" href="{% static 'css/website.css' %}" />
 
         <!-- JS -->
-        <script> window.API_URL = "{{ api|escapejs }}";</script>
+        <script src="{% static 'js/pages/api-url-config.js' %}" data-api-url="{{ api }}"></script>
         <script src="{% static 'js/exportcsv.js' %}" defer></script>
-    </head>
+    
+<link rel="stylesheet" href="{% static 'css/template_inline_utilities.css' %}">
+</head>
 
     <body>
         <div class="container">
-            <div class="burger" onclick="toggleBurgerMenu()">
+            <div class="burger" data-menu-toggle>
                 <span></span>
                 <span></span>
                 <span></span>
@@ -99,9 +101,9 @@
             <!-- ----------------- FIRST GRAPH ----------------- -->
             <section id="graph_title">
             <div>
-                <form id="hts-form" method="post" style="padding-left: 120px; padding-bottom: 20px;">
+                <form id="hts-form" method="post" class="inline-style-2ece32fd6b">
                     {% csrf_token %}
-                    <div style="font-weight: bold; font-size: 24px; padding-bottom: 20px; padding-top: 20px;">Series Históricas 1950-2011</div>
+                    <div class="inline-style-0f13ea216c">Series Históricas 1950-2011</div>
                 <section id="dropdowns">
                     <label id="drop_title" for="frequency">Frecuencia:</label>
                     <select name="frequency" id="frequency">
@@ -117,7 +119,7 @@
                     </select>
                     <button id="submit" type="submit">Submit</button>
 
-                    <button type="button" id="submit_3" onclick="downloadCSV('frequency','df_1950','files/index/macro')" title="Descargar archivo CSV indice de precios al consumidor">Descargar CSV</button>
+                    <button type="button" id="submit_3" title="Descargar archivo CSV indice de precios al consumidor" data-page-actions-click="[{&quot;name&quot;:&quot;downloadCSV&quot;,&quot;args&quot;:[&quot;frequency&quot;,&quot;df_1950&quot;,&quot;files/index/macro&quot;]}]">Descargar CSV</button>
                 </section>
 
                 <!-- Contenedor de la gráfica -->
@@ -125,7 +127,7 @@
                     {{ graph|safe }}
                 </div>
 
-                <div style="font-weight: bold; font-size: 24px; padding-bottom: 20px; padding-top: 20px;">Series Históricas 2001-2023</div>
+                <div class="inline-style-0f13ea216c">Series Históricas 2001-2023</div>
                 <section id="dropdowns">
                     <label id="drop_title" for="frequency_2">Frecuencia:</label>
                     <select name="frequency_2" id="frequency_2">
@@ -141,7 +143,7 @@
                     </select>
                     <button id="submit" type="submit">Submit</button>
 
-                    <button type="button" id="submit_3" onclick="downloadCSV('frequency_2','df_2001','files/index/macro')" title="Descargar archivo CSV índice de precios al consumidor">Descargar CSV</button>
+                    <button type="button" id="submit_3" title="Descargar archivo CSV índice de precios al consumidor" data-page-actions-click="[{&quot;name&quot;:&quot;downloadCSV&quot;,&quot;args&quot;:[&quot;frequency_2&quot;,&quot;df_2001&quot;,&quot;files/index/macro&quot;]}]">Descargar CSV</button>
                 </section>
 
                 <!-- Contenedor de la gráfica -->
@@ -203,7 +205,7 @@
                                     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3784.7501887340845!2d-66.0698374248245!3d18.
                                             449648171336893!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c036f497801a7b7%3A0x68ace32a0663b72f!2sGov
                                             ernor%20Roberto%20S%C3%A1nchez%20Vilella%20Government%20Center!5e0!3m2!1sen!2sus!4v1717000266481!5m2!1sen!2sus"
-                                            width="490" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                                            width="490" height="200" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="inline-style-156f3d454d">
                                     </iframe>
                                 </section>
                             </div>
@@ -214,5 +216,6 @@
             <!-- ------------------ END OF FOOTER --------------------- -->
 
         <script src="{% static 'js/header_menu.js' %}"></script>
-    </body>    
+    <script src="{% static 'js/pages/page_actions.js' %}"></script>
+</body>    
 </html>

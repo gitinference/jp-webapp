@@ -6,43 +6,12 @@
 {% endblock %}
 
     
-    <link rel="stylesheet" href="{% static 'css/website.css' %}" />
-  </head>
 
 {% block header %}
-      <table>
-        <tr>
-          <td id="header_left">
-            IP-230<br>
-            Gobierno de Puerto Rico<br>
-            OFICINA DEL GOBERNADOR<br>
-            Junta de Planificación<br>
-            Subprograma de Análisis Económico<br>
-            PO BOX 41119<br>
-            SAN JUAN PR  00940-1119<br>
-          </td>
-          <td id="header_center">
-            <img src="{% static 'images/JP_poster.jpg' %}" alt="Logo Junta Planificación" id="header_image"/><br>
-            CONSTRUCCIÓN<br>
-            CONSTRUCTION<br>
-            quaterly
-          </td>
-          <td id="header_right">
-            Goverment of Puerto Rico<br>
-            OFFICE OF THE GOVERNOR<br>
-            Puerto Rico Planning Board<br>
-            Subprogram of Economic Analysis<br>
-            PO BOX 41119<br>
-            SAN JUAN PR  00940-1119<br>
-            Tel. (787) 722-1970<br>
-            Fax. (787) 727-8046<br>
-            <a href="mailto:santiago_m@jp.pr.gov" class="custom-link">santiago_m@jp.pr.gov</a><br>
-          </td>
-        </tr>
-      </table>
+  {% include "partials/_quarterly_income_header.html" with form_code="IP-230" heading_es="CONSTRUCCIÓN" heading_en="CONSTRUCTION" %}
 {% endblock %}
 {% block form_content %}
-  <!-- Main -->  
+    
     <main>
       <form method="POST" action="{% url 'web_app:IP-230-qtr' %}">
         {% csrf_token %}
@@ -66,55 +35,55 @@
         <div class="custom-line"></div>
 
         <section class="first_section">
-          <!-- DIV 1 -->
+          
           <div>
             <strong>1. Numero de Seguro Social / Social Security Number:</strong>
-            <input class="text-box space-between" id="text-box-1" name="ssn" placeholder="ssn" required></input>
+            <input class="text-box space-between" id="text-box-1" name="ssn" placeholder="ssn" required>
             
             <div class="first_div_container">
               <strong>Tel:</strong> 
-              <input type="tel" class="text-box space-between" id="text-box-1-2" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" minlength="12" maxlength="12" name="tel" placeholder="123-456-7890" required>
+              <input type="tel" class="text-box space-between text-box-1-2" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" minlength="12" maxlength="12" name="tel" placeholder="123-456-7890" required>
               
               <strong>Fax:</strong> 
-              <input type="tel" class="text-box space-between" id="text-box-1-2" minlength="12" maxlength="12" name="fax" placeholder="123-456-7890">
+              <input type="tel" class="text-box space-between text-box-1-2" minlength="12" maxlength="12" name="fax" placeholder="123-456-7890">
             </div>
           </div>
 
-          <!-- DIV 2 -->
+          
           <div class="second_div">
             <strong>2. Forma legal de organización: - Legal form of organization:</strong>
             <br>
             <div id="options_container" class="second_div_container">
-              <input type="radio" id="radio-1" name="legal_form" value="Corporación/Corporation">Corporación / Corporation
-              <input type="radio" id="radio-1" name="legal_form" value="Sociedad/Partnership">Sociedad / Partnership
-              <input type="radio" id="radio-1" name="legal_form" value="Cooperativa/Cooperativa">Cooperativa / Cooperativa
+              <input type="radio" name="legal_form" value="Corporación/Corporation" class="radio-1">Corporación / Corporation
+              <input type="radio" name="legal_form" value="Sociedad/Partnership" class="radio-1">Sociedad / Partnership
+              <input type="radio" name="legal_form" value="Cooperativa/Cooperativa" class="radio-1">Cooperativa / Cooperativa
               <br>
-              <input type="radio" id="radio-1" name="legal_form" value="Empresa Individual/Individual enterprise">Empresa Individual / Individual enterprise
-              <input type="radio" id="radio-1" name="legal_form" value="Empresa sin fines pecuniarios/Nonprofit organization">Empresa sin fines pecuniarios / Nonprofit organization
+              <input type="radio" name="legal_form" value="Empresa Individual/Individual enterprise" class="radio-1">Empresa Individual / Individual enterprise
+              <input type="radio" name="legal_form" value="Empresa sin fines pecuniarios/Nonprofit organization" class="radio-1">Empresa sin fines pecuniarios / Nonprofit organization
             </div>
           </div>
 
-          <!-- DIV 3 -->
+          
           <div class="third_div">
               <strong>3. Corporaciones Extranjeras Controladas (CEC)/Controlled Foreign Corporations:</strong>
-              <input type="radio" id="radio-2" name="cfc" value="Si">Si
-              <input type="radio" id="radio-2" name="cfc" value="No">No
+              <input type="radio" name="cfc" value="Si" class="radio-2">Si
+              <input type="radio" name="cfc" value="No" class="radio-2">No
           </div>
 
-          <!-- DIV 4 -->
+          
           <div class="fifth_div">
             <strong>4. Describa brevemente la función principal del negocio/Explain briefly the main function of the business activity:</strong>
             <br>
             <textarea class="text-box space-between" id="text-box-5" name="business_function" placeholder="Enter your text here..." required></textarea>
           </div>
 
-          <!-- DIV 5 -->
+          
           <div class="seven_div">
             <strong>5. Fecha de cierre de sus libros - Your accounting period closing date:</strong>
             <input type="month" id="date" name="closing_date" required/>
           </div>
 
-          <!-- DIV 6 -->
+          
           <div class="eight_div">
             <strong>6. Favor de detallar la siguiente información - Please provide the following information:</strong>
           </div>
@@ -127,31 +96,14 @@
           <div class="custom-line"></div>
         </section>
 
-        <section class="divider-container">
-          <div class="section_divider_1" id="label">
-            Partida - Item
-          </div>
-
-          
-
-          <div class="section_divider_3" id="label">
-            <br>
-            <select id="quater_select"name="dropdown_fiscal_year_1">
-                <option value="">Select Trimester</option>
-                <option value="Q1-(Jan-Mar)">Q1-(Jan-Mar)</option>
-                <option value="Q2-(Apr-Jun)">Q2-(Apr-Jun)</option>
-                <option value="Q3-(Jul-Sep)">Q3-(Jul-Sep)</option>
-                <option value="Q4-(Oct-Dec)">Q4-(Oct-Dec)</option>
-            </select>
-            <input type="number" id="year" name="end_year" min="1000" max="9999" placeholder="year" required></input>
-        </section>
+        {% include "partials/_quarterly_income_period.html" with before_select_break="yes" %}
 
         <section class="second_section">
-          <!-- SECTION A -->
+          
           <div class="section">
-            <div id="title" class="item">
-              <label><h2>A. Ingresos de proyecto - Income from projects</h2></label>
-              <input class="title-inputs" id="title-inputs" type="number" name="income_project_A_12" placeholder="$" required>
+            <div class="item title">
+              <h2>A. Ingresos de proyecto - Income from projects</h2>
+              <input class="title-inputs" type="number" name="income_project_A_12" placeholder="$" required>
             </div>
 
             <div class="item">
@@ -164,11 +116,11 @@
                 <input type="number" name="industries_businesses_A_12" placeholder="$" required>
             </div>
 
-            <!-- SECTION B -->
-            <div id="title" class="item">
-              <label><h2>B. total costos directos e indirectos - Direct and <br>
-                &emsp;indirect costs</h2></label>
-              <input class="title-inputs" id="title-inputs" type="number" name="direct_indirect_B_12" placeholder="$" required>
+            
+            <div class="item title">
+              <h2>B. total costos directos e indirectos - Direct and <br>
+                &emsp;indirect costs</h2>
+              <input class="title-inputs" type="number" name="direct_indirect_B_12" placeholder="$" required>
             </div>
 
             <div class="item">
@@ -218,19 +170,19 @@
             </div>
           </div>
 
-          <!-- SECTION C -->
+          
           <div class="section">
-            <div id="title" class="item">
-              <label><h2>C. Beneficio bruto (A-B) - Gross profit (A-B)</h2></label>
-              <input class="title-inputs" id="title-inputs" type="number" name="gross_profit_C_12" placeholder="$" required>
+            <div class="item title">
+              <h2>C. Beneficio bruto (A-B) - Gross profit (A-B)</h2>
+              <input class="title-inputs" type="number" name="gross_profit_C_12" placeholder="$" required>
             </div>
           <div>
 
-          <!-- SECTION D -->
+          
           <div class="section">
-            <div id="title" class="item">
-              <label><h2>D. Otros ingresos - Other income</h2></label>
-              <input class="title-inputs" id="title-inputs" type="number" name="other_income_D_12" placeholder="$" required>
+            <div class="item title">
+              <h2>D. Otros ingresos - Other income</h2>
+              <input class="title-inputs" type="number" name="other_income_D_12" placeholder="$" required>
             </div>
 
             <div class="item">
@@ -254,20 +206,20 @@
             </div>
           </div>
 
-          <!-- SECTION E -->
+          
           <div class="section">
-            <div id="title" class="item">
-              <label><h2>E. Total ingreso bruto (C+D) - Total gross profit (C+D)</h2></label>
-              <input class="title-inputs" id="title-inputs" type="number" name="gross_profit_E_12" placeholder="$" required>
+            <div class="item title">
+              <h2>E. Total ingreso bruto (C+D) - Total gross profit (C+D)</h2>
+              <input class="title-inputs" type="number" name="gross_profit_E_12" placeholder="$" required>
             </div>
           <div>
           
-          <!-- SECTION F -->
+          
           <div class="section">
-            <div id="title" class="item">
-              <label><h2>F. gastos administrativos y generales - Administrative <br>
-                &emsp;and general expenses</h2></label>
-              <input class="title-inputs" id="title-inputs" type="number" name="administrative_F_12" placeholder="$" required>
+            <div class="item title">
+              <h2>F. gastos administrativos y generales - Administrative <br>
+                &emsp;and general expenses</h2>
+              <input class="title-inputs" type="number" name="administrative_F_12" placeholder="$" required>
             </div>
 
             <div class="item">
@@ -307,11 +259,11 @@
             </div>
           </div>
 
-          <!-- SECTION G -->
+          
           <div class="section">
-            <div id="title" class="item">
-                <label><h2>G. Ganancia o pérdida neta (E-F) - Net profit or loss (E-F)</h2></label>
-                <input class="title-inputs" id="title-inputs" type="number" name="net_profit_G_12" placeholder="$" required>
+            <div class="item title">
+                <h2>G. Ganancia o pérdida neta (E-F) - Net profit or loss (E-F)</h2>
+                <input class="title-inputs" type="number" name="net_profit_G_12" placeholder="$" required>
             </div>
 
             <div class="item">
@@ -325,36 +277,36 @@
             </div>
           </div>
 
-          <!-- SECTION H -->
+          
           <div class="section">
-            <div id="title" class="item">
-                <label><h2>H. Impuesto sobre ventas y uso retenido - Sales and <br>
-                  &emsp;use tax withheld</h2></label>
-                <input class="title-inputs" id="title-inputs" type="number" name="sales_tax_H_12" placeholder="$" required>
+            <div class="item title">
+                <h2>H. Impuesto sobre ventas y uso retenido - Sales and <br>
+                  &emsp;use tax withheld</h2>
+                <input class="title-inputs" type="number" name="sales_tax_H_12" placeholder="$" required>
             </div>
 
-            <div id="title" class="item">
-              <label><h2>I. Inventario de materiales - Materials inventory</h2></label>
+            <div class="item title">
+              <h2>I. Inventario de materiales - Materials inventory</h2>
             </div>
 
             <div class="item">
               <label>&emsp;a. A principio de año - At the beginning of the year</label>
-              <input id="item_title_230" type="number" name="beginning_year_HA" placeholder="$" required>
+              <input type="number" name="beginning_year_HA" placeholder="$" required class="item_title_230">
             </div>
 
             <div class="item">
               <label>&emsp;b. A fin de año - At the end of the year</label>
-              <input id="item_title_230" type="number" name="end_year_HB" placeholder="$" required>
+              <input type="number" name="end_year_HB" placeholder="$" required class="item_title_230">
             </div>
 
             <div class="item">
               <label>&emsp;c. A principio de año - At the beginning of the year</label>
-              <input id="item_title_230" type="number" name="beginning_year_HC" placeholder="$" required>
+              <input type="number" name="beginning_year_HC" placeholder="$" required class="item_title_230">
             </div>
 
             <div class="item">
               <label>&emsp;d. A fin de año - At the end of the year</label>
-              <input id="item_title_230" type="number" name="end_year_HD" placeholder="$" required>
+              <input type="number" name="end_year_HD" placeholder="$" required class="item_title_230">
             </div>
           </div>
         </section>
@@ -366,8 +318,8 @@
         <section>
           <div class="big-box-bottom">
             <div class="left-signature">
-              <input id="signature" name="signature" placeholder="Nombre" required></input> <!-- Signature Input -->
-              <hr> <!-- Signature Line -->
+              <input name="signature" placeholder="Nombre" required class="signature"> 
+              <hr> 
               <p>
                 Nombre de persona que suministra la información<br>
                 Name of person furnishing information<br>
@@ -375,8 +327,8 @@
             </div>
 
             <div class="right-signature">
-              <input id="signature" name="rank" placeholder="Rango" required></input> <!-- Signature Input -->
-              <hr> <!-- Signature Line -->
+              <input name="rank" placeholder="Rango" required class="signature"> 
+              <hr> 
               <p>
                 Rango o posición que ocupa en la empresa<br>
                 Rank or position<br>
@@ -386,8 +338,8 @@
         </section>
 
         <section class = 'submit-button-container'>
-          <input type="submit" value="SUBMIT" class="submit-button"></input>
+          <input type="submit" value="SUBMIT" class="submit-button">
         </section>
-      <form>
+      </form>
     </main>
 {% endblock %}

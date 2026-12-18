@@ -1,0 +1,19 @@
+{% load static %}
+<nav aria-label="Navegación principal">
+  <div class="container">
+    <div class="burger" role="button" tabindex="0" aria-label="Abrir menú" aria-controls="site-menu" aria-expanded="false" data-menu-toggle>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <ul class="burger_menu" id="site-menu">
+      <li><a href="/">Home</a></li>
+      <li><a href="/proyectos/"><strong>Proyectos</strong></a></li>
+      <li><a href="/ciclos-economicos/">Ciclos Económicos</a></li>
+      <li><a href="/indicadores-mensuales/">Indicadores Económicos</a></li>
+      <li><a href="/centro-de-datos-macroeconomicos/">Datos Macroeconómicos</a></li>
+      <li><a href="/proyecciones/">Proyecciones Poblacionales</a></li>
+    </ul>
+    <img src="{% static 'images/gobierno_de_puerto_rico.png' %}" alt="Logo del Gobierno de Puerto Rico" id="logo">
+  </div>
+</nav>

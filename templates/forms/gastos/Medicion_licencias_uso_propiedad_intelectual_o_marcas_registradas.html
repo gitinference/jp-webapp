@@ -6,40 +6,20 @@
 {% endblock %}
 
     
-    <link rel="stylesheet" href="{% static 'css/website.css' %}" />
-  </head>
+
 
 {% block header %}
-      <table>
-        <tr>
-          <td id="header_left">
-            JP-304 Rev.<br>
-            Junta de Planificación<br>
-            Subprograma de Análisis Económico
-          </td>
-          <td id="header_center">
-            <img src="{% static 'images/JP_poster.jpg' %}" alt="Logo JP" id="header_image"><br>
-            <b>RELACIÓN DE APORTACIONES FEDERALES APROBADAS,<br>
-                RECIBIDAS Y GASTADAS</b><br>
-            Orden Ejecutiva 12372
-          </td>
-          <td id="header_right">
-            Centro Gubernamental Roberto Sánchez Vilella<br>
-            Apartado 41119<br>
-            San Juan, Puerto Rico 00940-1119
-          </td>
-        </tr>
-      </table>
+{% include "partials/_header_jp.html" with header_revision="JP-304 Rev." header_heading_line_one="RELACIÓN DE APORTACIONES FEDERALES APROBADAS," header_heading_line_two="RECIBIDAS Y GASTADAS" header_subheading="Orden Ejecutiva 12372" %}
 {% endblock %}
 {% block form_content %}
   <!-- Main -->  
     <main>
       <div class="form-contenedor">
-        <h2 style="margin-bottom: 8px;">
+        <h2 class="gastos-question-title">
             CUESTIONARIO PARA MEDIR LICENCIAS DE USO DE PROPIEDAD INTELECTUAL O MARCAS REGISTRADAS COMO
             ACTIVOS INTANGIBLES EN LAS CUENTAS NACIONALES
         </h2>
-        <p style="text-align: center; font-size: 1.06em; margin-top: 0; margin-bottom: 30px;">
+        <p class="gastos-question-intro">
             Este cuestionario tiene como objetivo recopilar información sobre la inversión, gestión y valoración de
             <b>licencias de uso de propiedad intelectual y marcas registradas</b> como activos intangibles en las
             cuentas nacionales. La información será tratada de forma confidencial y utilizada exclusivamente con fines
@@ -53,15 +33,15 @@
             <ol>
                 <li>
                     <b>Nombre de la empresa:</b>
-                    <input type="text" name="nombre_empresa" style="width: 340px;">
+                    <input type="text" name="nombre_empresa" class="gastos-width-340">
                 </li>
                 <li>
                     <b>EIN:</b>
-                    <input type="text" name="ein" style="width: 220px;">
+                    <input type="text" name="ein" class="gastos-width-220">
                 </li>
                 <li>
                     <b>NAICS:</b>
-                    <input type="text" name="naics" style="width: 220px;">
+                    <input type="text" name="naics" class="gastos-width-220">
                 </li>
                 <li>
                     <b>Tamaño de la empresa:</b><br>
@@ -72,7 +52,7 @@
                 </li>
                 <li>
                     <b>Año de referencia:</b>
-                    <input type="text" name="anio_referencia" style="width: 120px;">
+                    <input type="text" name="anio_referencia" class="gastos-width-120">
                 </li>
                 <li>
                     <b>¿La empresa posee o utiliza licencias de propiedad intelectual o marcas registradas?</b><br>
@@ -89,7 +69,7 @@
                     <input type="checkbox" name="tipo_licencia" value="software_con_licencia"> Software con licencia<br>
                     <input type="checkbox" name="tipo_licencia" value="secretos_comerciales"> Secretos comerciales<br>
                     <input type="checkbox" name="tipo_licencia" value="otros"> Otros (especifique): <input type="text"
-                        name="tipo_licencia_otros" style="width:180px;">
+                        name="tipo_licencia_otros" class="gastos-width-180">
                 </li>
             </ol>
             <hr>
@@ -98,8 +78,8 @@
                 <li>
                     <b>¿Cuál fue el monto total invertido en licencias de propiedad intelectual durante el año de
                         referencia?</b>
-                    <span style="font-size:small;">(en moneda local)</span><br>
-                    &emsp;Total: <input type="text" name="total_inversion_licencias" style="width: 160px;">
+                    <span class="gastos-small-text">(en moneda local)</span><br>
+                    &emsp;Total: <input type="text" name="total_inversion_licencias" class="gastos-width-160">
                 </li>
                 <li>
                     <b>¿Cuáles fueron los principales conceptos de inversión en licencias?</b><br>
@@ -114,7 +94,7 @@
                     <input type="checkbox" name="concepto_inversion_licencias" value="asesoria"> Asesoría legal
                     relacionada<br>
                     <input type="checkbox" name="concepto_inversion_licencias" value="otros"> Otros (especifique):
-                    <input type="text" name="concepto_inversion_licencias_otros" style="width:150px;">
+                    <input type="text" name="concepto_inversion_licencias_otros" class="gastos-width-150">
                 </li>
                 <li>
                     <b>¿Cómo financió la empresa la adquisición de licencias?</b><br>
@@ -126,7 +106,7 @@
                     <input type="checkbox" name="financiamiento_licencias" value="subvenciones_gubernamentales">
                     Subvenciones gubernamentales<br>
                     <input type="checkbox" name="financiamiento_licencias" value="otros"> Otros (especifique): <input
-                        type="text" name="financiamiento_licencias_otros" style="width:150px;">
+                        type="text" name="financiamiento_licencias_otros" class="gastos-width-150">
                 </li>
             </ol>
             <hr>
@@ -145,7 +125,7 @@
                     (VPN) de los flujos futuros<br>
                     <input type="checkbox" name="metodo_valoracion" value="valor_mercado"> Valor de mercado<br>
                     <input type="checkbox" name="metodo_valoracion" value="otros"> Otros (especifique): <input
-                        type="text" name="metodo_valoracion_otros" style="width:180px;">
+                        type="text" name="metodo_valoracion_otros" class="gastos-width-180">
                 </li>
                 <li>
                     <b>¿La empresa ha realizado revalorizaciones de sus licencias en los últimos años?</b><br>
@@ -170,7 +150,7 @@
             <ol start="16">
                 <li>
                     <b>¿Para qué fines utiliza su empresa las licencias de propiedad intelectual?</b>
-                    <span style="font-size:small;">(marque todas las opciones aplicables)</span><br>
+                    <span class="gastos-small-text">(marque todas las opciones aplicables)</span><br>
                     <input type="checkbox" name="fines_uso_licencias" value="comercializacion"> Comercialización de
                     productos o servicios<br>
                     <input type="checkbox" name="fines_uso_licencias" value="uso_interno"> Uso interno en procesos de
@@ -182,7 +162,7 @@
                     <input type="checkbox" name="fines_uso_licencias" value="expansion_mercados_internacionales">
                     Expansión a mercados internacionales<br>
                     <input type="checkbox" name="fines_uso_licencias" value="otros"> Otros (especifique): <input
-                        type="text" name="fines_uso_licencias_otros" style="width:180px;">
+                        type="text" name="fines_uso_licencias_otros" class="gastos-width-180">
                 </li>
                 <li>
                     <b>¿Qué porcentaje de los ingresos de la empresa proviene del uso de licencias de propiedad
@@ -205,7 +185,7 @@
                     <input type="checkbox" name="beneficios_licencias" value="mejora_competitividad"> Mejora en la
                     competitividad<br>
                     <input type="checkbox" name="beneficios_licencias" value="otros"> Otros (especifique): <input
-                        type="text" name="beneficios_licencias_otros" style="width:180px;">
+                        type="text" name="beneficios_licencias_otros" class="gastos-width-180">
                 </li>
                 <li>
                     <b>¿La empresa ha sublicenciado o vendido derechos de uso de sus marcas o licencias a
@@ -227,7 +207,7 @@
                     <input type="checkbox" name="costos_mantenimiento" value="cumplimiento_normativo"> Cumplimiento
                     normativo<br>
                     <input type="checkbox" name="costos_mantenimiento" value="otros"> Otros (especifique): <input
-                        type="text" name="costos_mantenimiento_otros" style="width:180px;">
+                        type="text" name="costos_mantenimiento_otros" class="gastos-width-180">
                 </li>
                 <li>
                     <b>¿Qué porcentaje de los ingresos anuales destina la empresa al mantenimiento de licencias?</b><br>
@@ -259,7 +239,7 @@
                     <input type="checkbox" name="riesgos_licencias" value="costos_renovacion"> Costos elevados de
                     renovación<br>
                     <input type="checkbox" name="riesgos_licencias" value="otros"> Otros (especifique): <input
-                        type="text" name="riesgos_licencias_otros" style="width:180px;">
+                        type="text" name="riesgos_licencias_otros" class="gastos-width-180">
                 </li>
                 <li>
                     <b>¿Qué medidas ha implementado la empresa para mitigar estos riesgos?</b><br>
@@ -270,7 +250,7 @@
                     <input type="checkbox" name="medidas_mitigacion" value="seguros_propiedad"> Seguros de propiedad
                     intelectual<br>
                     <input type="checkbox" name="medidas_mitigacion" value="otros"> Otros (especifique): <input
-                        type="text" name="medidas_mitigacion_otros" style="width:180px;">
+                        type="text" name="medidas_mitigacion_otros" class="gastos-width-180">
                 </li>
             </ol>
             <hr>
@@ -294,7 +274,7 @@
                     <input type="checkbox" name="estrategias_futuro" value="mayor_digitalizacion"> Mayor digitalización
                     de activos<br>
                     <input type="checkbox" name="estrategias_futuro" value="otros"> Otros (especifique): <input
-                        type="text" name="estrategias_futuro_otros" style="width:180px;">
+                        type="text" name="estrategias_futuro_otros" class="gastos-width-180">
                 </li>
             </ol>
             <hr>
@@ -304,7 +284,7 @@
                 <li>
                     <b>¿Desea proporcionar algún comentario adicional sobre la gestión de licencias de propiedad
                         intelectual en su empresa?</b><br>
-                    <textarea name="comentarios_adicionales" rows="3" cols="80" style="width:80%;"></textarea>
+                    <textarea name="comentarios_adicionales" rows="3" cols="80" class="gastos-width-80"></textarea>
                 </li>
             </ol>
             <hr>
@@ -313,7 +293,7 @@
                     propiedad intelectual como activos intangibles en las cuentas nacionales.</b></p>
 
         <section class = 'submit-button-container'>
-          <input type="submit" value="SUBMIT" class="submit-button"></input>
+          <input type="submit" value="SUBMIT" class="submit-button">
         </section>
         </form>
     </div> 

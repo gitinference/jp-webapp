@@ -104,12 +104,12 @@ input {
     width: 5%;
 }
 
-#left_box {
+:is(#left_box, .left_box) {
     text-align: left;
     border:none;
 }
 
-#right_box {
+:is(#right_box, .right_box) {
     text-align: right;
     border:none;
 }
@@ -117,12 +117,12 @@ input {
 #no_border {
     border:none;
 }
-#table_header {
+:is(#table_header, .table_header) {
     background-color: #f2f2f2;
     text-align: center;
 }
 
-#radio-3 {
+:is(#radio-3, .radio-3) {
     width: 3%;
     border: 1px solid #ccc;
     resize: vertical;
@@ -190,7 +190,7 @@ input {
     margin-bottom: 30px;
 }
 
-#page-number {
+:is(#page-number, .page-number) {
     text-align: right;
     font-size: 18px;
     margin-top: 60px;

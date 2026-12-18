@@ -204,6 +204,11 @@ hr {
 
 
 @media (max-width: 800px) {
+    .header,
+    .form-contenedor {
+        min-width: 0;
+    }
+
     .form-contenedor {
         padding: 18px 5vw;
         max-width: 98vw;
@@ -228,4 +233,92 @@ hr {
         text-align: center;
         padding: 0;
     }
+}
+
+.form-contenedor input.gastos-width-90 {
+    width: 90px;
+}
+
+.form-contenedor input.gastos-width-100 {
+    width: 100px;
+}
+
+.form-contenedor input.gastos-width-120 {
+    width: 120px;
+}
+
+.form-contenedor input.gastos-width-130 {
+    width: 130px;
+}
+
+.form-contenedor input.gastos-width-150 {
+    width: 150px;
+}
+
+.form-contenedor input.gastos-width-160 {
+    width: 160px;
+}
+
+.form-contenedor input.gastos-width-180 {
+    width: 180px;
+}
+
+.form-contenedor input.gastos-width-200 {
+    width: 200px;
+}
+
+.form-contenedor input.gastos-width-220 {
+    width: 220px;
+}
+
+.form-contenedor input.gastos-width-300 {
+    width: 300px;
+}
+
+.form-contenedor input.gastos-width-320 {
+    width: 320px;
+}
+
+.form-contenedor input.gastos-width-340 {
+    width: 340px;
+}
+
+.form-contenedor input[class*="gastos-width-"] {
+    max-width: 100%;
+}
+
+.form-contenedor textarea.gastos-width-80 {
+    width: 80%;
+}
+
+.gastos-small-text {
+    font-size: small;
+}
+
+.gastos-question-title {
+    margin-bottom: 8px;
+}
+
+.gastos-question-intro {
+    text-align: center;
+    font-size: 1.06em;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+.gastos-indent {
+    margin-left: 20px;
+}
+
+.gastos-submit-section {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.gastos-centered {
+    text-align: center;
+}
+
+[hidden] {
+    display: none !important;
 }

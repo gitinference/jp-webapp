@@ -6,8 +6,6 @@
 {% endblock %}
 
 {% block header %}
-    <form method="POST" action="{% url 'web_app:JP-362' %}">
-        {% csrf_token %}
         <!-- Header -->
         <table id="header_line">
             <tr>
@@ -289,7 +287,6 @@
             <section class = 'submit-button-container'>
             <input type="submit" value="SUBMIT" class="submit-button"></input>
             </section>
-        <form>
-        </main>
-    </form>
+            </form>
+            </main>
 {% endblock %}

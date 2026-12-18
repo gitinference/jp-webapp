@@ -249,7 +249,7 @@ background-color: white;
     display: flex;
 }
 
-#table_title {
+:is(#table_title, .table_title) {
     text-align: left;
 }
 

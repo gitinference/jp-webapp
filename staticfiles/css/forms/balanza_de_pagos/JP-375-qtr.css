@@ -278,7 +278,7 @@ body {
     text-align: left;
   }
   
-  #year {
+  :is(#year, .year) {
     width: 20%;
   }
   

@@ -5,30 +5,8 @@
 <link rel="stylesheet" href="{% static 'css/forms/gastos/gastos.css' %}" />
 {% endblock %}
 
-    <link rel="stylesheet" href="{% static 'css/website.css' %}" />
-
-
 {% block header %}
-<table>
-    <tr>
-        <td id="header_left">
-            JP-304 Rev.<br>
-            Junta de Planificación<br>
-            Subprograma de Análisis Económico
-        </td>
-        <td id="header_center">
-            <img src="{% static 'images/JP_poster.jpg' %}" alt="Logo JP" id="header_image"><br>
-        <b>RELACIÓN DE APORTACIONES FEDERALES APROBADAS,<br>
-            RECIBIDAS Y GASTADAS</b><br>
-            Orden Ejecutiva 12372
-        </td>
-        <td id="header_right">
-            Centro Gubernamental Roberto Sánchez Vilella<br>
-            Apartado 41119<br>
-            San Juan, Puerto Rico 00940-1119
-        </td>
-    </tr>
-</table>
+{% include "partials/_header_jp.html" with header_revision="JP-304 Rev." header_heading_line_one="RELACIÓN DE APORTACIONES FEDERALES APROBADAS," header_heading_line_two="RECIBIDAS Y GASTADAS" header_subheading="Orden Ejecutiva 12372" %}
 {% endblock %}
    
 {% block form_content %}
@@ -36,9 +14,10 @@
     <main>
         <div class="form-contenedor">
             <br><h2>Cuestionario Para Medir Software y Bases de Datos Como Activos Intangibles</h2>
-            <form method="POST" action="{% url 'web_app:Cuestionario-medir-software-bases-de-datos-como-activos-intangibles' %}"></form>
+            
             <!-- Objetivo -->
-            <form id="intangibleForm" class="question-box">
+            <form id="intangibleForm" class="question-box" method="POST" action="{% url 'web_app:Cuestionario-medir-software-bases-de-datos-como-activos-intangibles' %}">
+          {% csrf_token %}
             <section class="intro">
                 <p>
                     Este cuestionario está diseñado para recopilar información sobre el software y las bases de datos como parte de los activos intangibles en las cuentas nacionales. Sus respuestas serán tratadas de forma confidencial y se utilizarán únicamente con fines estadísticos.
@@ -113,7 +92,7 @@
 
                 <div class="form-group">
                 <label><strong>9. ¿Cómo se distribuyeron los gastos?</strong></label><br/>
-                <div style="margin-left: 20px;">
+                <div class="gastos-indent">
                     <label for="cost_standard_software">&emsp;a. Compra de software estándar (licencias comerciales): <input type="number" id="cost_standard_software" name="cost_standard_software" min="0" step="0.01" required placeholder="Monto"/><br/></label>
                     
                     <label for="cost_internal_development">&emsp;b. Desarrollo interno de software personalizado: <input type="number" id="cost_internal_development" name="cost_internal_development" min="0" step="0.01" required placeholder="Monto"/><br/></label>
@@ -151,7 +130,7 @@
 
                 <div class="form-group">
                 <label for="totalEmployees"><strong>11. ¿Cuántos empleados participaron en actividades relacionadas con software y bases de datos durante el año de referencia?</strong></label><br/>
-                <label for="total_employees">&emsp;a. Total <input type="number" id="totalEmployees" name="total_employees" min="0" required placeholder="Total de empleados"/></label>            
+                <label for="totalEmployees">&emsp;a. Total <input type="number" id="totalEmployees" name="total_employees" min="0" required placeholder="Total de empleados"/></label>
                 </div>
                 
                 <div class="form-group">
@@ -366,7 +345,7 @@
             </fieldset>
 
             <!-- Botón de envío -->
-            <div id="submitSection" style="text-align: center; margin-top: 20px;">
+            <div id="submitSection" class="gastos-submit-section">
                 <button type="submit" class="submit-button" >Submit</button>
             </div>
             </form>
@@ -378,134 +357,7 @@
         </div>
     </main>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-        // Referencias al formulario, mensaje de agradecimiento y cada sección
-        const form = document.getElementById('intangibleForm');
-        const thankYou = document.getElementById('thankYouMessage');
-        const submitSection = document.getElementById('submitSection');
-
-        const sectionII = document.getElementById('sectionII');
-        const sectionIII = document.getElementById('sectionIII');
-        const sectionIV = document.getElementById('sectionIV');
-        const sectionV = document.getElementById('sectionV');
-        const sectionVI = document.getElementById('sectionVI');
-        const sectionVII = document.getElementById('sectionVII');
-        const sectionVIII = document.getElementById('sectionVIII');
-        const sectionIX = document.getElementById('sectionIX');
-
-        // 1) Cuando el formulario se envíe
-        form.addEventListener('submit', function(event) {
-            event.preventDefault();            // Evita el envío tradicional
-            form.style.display = 'none';       // Oculta todo el formulario
-            submitSection.style.display = 'none'; // Oculta el botón
-            thankYou.style.display = 'block';  // Muestra el mensaje de agradecimiento
-        });
-
-        // 2) Mostrar/ocultar Sección II según “¿La empresa ha invertido?”
-        document.getElementById('invest_yes').addEventListener('change', function() {
-            // Si “Sí”: mostramos Sección II y ocultamos subsecuentes por si estaban a la vista
-            sectionII.style.display = 'block';
-            sectionIII.style.display = 'none';
-            sectionIV.style.display = 'none';
-            sectionV.style.display = 'none';
-            sectionVI.style.display = 'none';
-            sectionVII.style.display = 'none';
-            sectionVIII.style.display = 'none';
-            sectionIX.style.display = 'none';
-            submitSection.style.display = 'none';
-            thankYou.style.display = 'none';
-        });
-
-        document.getElementById('invest_no').addEventListener('change', function() {
-            // Si “No”: ocultamos Secciones II a VII y mostramos directamente Sección VIII y el botón de envío
-            sectionII.style.display = 'none';
-            sectionIII.style.display = 'none';
-            sectionIV.style.display = 'none';
-            sectionV.style.display = 'none';
-            sectionVI.style.display = 'none';
-            sectionVII.style.display = 'none';
-            sectionVIII.style.display = 'block';
-            sectionIX.style.display = 'none';
-            submitSection.style.display = 'block';
-            thankYou.style.display = 'none';
-        });
-
-        // 3) Si cambian de respuesta “No” a “Sí” (o viceversa), restaurar visibilidad del form
-        document.getElementById('invest_yes').addEventListener('change', function() {
-            form.style.display = 'block';
-        });
-        document.getElementById('invest_no').addEventListener('change', function() {
-            form.style.display = 'block';
-        });
-
-        // 4) Sección II: al ingresar cualquier monto en “totalInvestment”, habilitar Sección III
-        document.getElementById('totalInvestment').addEventListener('input', function() {
-            if (this.value.trim() !== '') {
-            sectionIII.style.display = 'block';
-            } else {
-            sectionIII.style.display = 'none';
-            }
-        });
-
-        // 5) Sección III: al responder la pregunta de “formación especializada”, habilitar Sección IV
-        const staffTrainingRadios = document.getElementsByName('staff_training');
-        staffTrainingRadios.forEach(radio => {
-            radio.addEventListener('change', function() {
-            sectionIV.style.display = 'block';
-            });
-        });
-
-        // 6) Sección IV: al seleccionar cualquier checkbox en “uso de software” o “uso de bases de datos”, habilitar Sección V
-        const useSoftwareInputs = document.querySelectorAll('#sectionIV [name="use_software[]"]');
-        const useDatabasesInputs = document.querySelectorAll('#sectionIV [name="use_databases[]"]');
-        useSoftwareInputs.forEach(input => {
-            input.addEventListener('change', () => { sectionV.style.display = 'block'; });
-        });
-        useDatabasesInputs.forEach(input => {
-            input.addEventListener('change', () => { sectionV.style.display = 'block'; });
-        });
-
-        // 7) Sección V: al responder “registered_flag”, habilitar Sección VI
-        const registeredRadios = document.getElementsByName('registered_flag');
-        registeredRadios.forEach(radio => {
-            radio.addEventListener('change', function() {
-            sectionVI.style.display = 'block';
-            });
-        });
-
-        // 8) Sección VI: al responder “updates_flag” o marcar alguna seguridad, habilitar Sección VII
-        const updatesRadios = document.getElementsByName('updates_flag');
-        updatesRadios.forEach(radio => {
-            radio.addEventListener('change', function() {
-            sectionVII.style.display = 'block';
-            });
-        });
-        const dbSecurityInputs = document.querySelectorAll('#sectionVI [name="db_security[]"]');
-        dbSecurityInputs.forEach(input => {
-            input.addEventListener('change', () => { sectionVII.style.display = 'block'; });
-        });
-
-        // 9) Sección VII: al responder “collaboration_flag”, habilitar Sección VIII
-        const collabRadios = document.getElementsByName('collaboration_flag');
-        collabRadios.forEach(radio => {
-            radio.addEventListener('change', function() {
-            sectionVIII.style.display = 'block';
-            });
-        });
-
-        // 10) Sección VIII: al responder “future_investment”, habilitar Sección IX y el botón de envío
-        const futureRadios = document.getElementsByName('future_investment');
-        futureRadios.forEach(radio => {
-            radio.addEventListener('change', function() {
-            sectionIX.style.display = 'block';
-            submitSection.style.display = 'block';
-            });
-        });
-
-        // 11) Asegurar que el botón/envío y secciones posteriores estén ocultos por defecto
-        submitSection.style.display = 'none';
-        thankYou.style.display = 'none';
-        });
-    </script>
+{% endblock %}
+{% block jsfooter %}
+<script src="{% static 'js/forms/gastos/cuestionario_software_bases_datos.js' %}" defer></script>
 {% endblock %}

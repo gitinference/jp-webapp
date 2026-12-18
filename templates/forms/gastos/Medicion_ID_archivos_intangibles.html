@@ -1,35 +1,15 @@
 {% extends "forms/base/base_form.html" %}
 {% load static %}
-{% block title %}IP-230 Construcción quaterly{% endblock %}
+{% block title %}Medición de I+D en activos intangibles{% endblock %}
 {% block cssheader %}
 <link rel="stylesheet" href="{% static 'css/forms/gastos/gastos.css' %}" />
 {% endblock %}
 
     
-    <link rel="stylesheet" href="{% static 'css/website.css' %}" />
-  </head>
+
 
 {% block header %}
-      <table>
-        <tr>
-          <td id="header_left">
-            JP-304 Rev.<br>
-            Junta de Planificación<br>
-            Subprograma de Análisis Económico
-          </td>
-          <td id="header_center">
-            <img src="{% static 'images/JP_poster.jpg' %}" alt="Logo JP" id="header_image"><br>
-            <b>RELACIÓN DE APORTACIONES FEDERALES APROBADAS,<br>
-                RECIBIDAS Y GASTADAS</b><br>
-            Orden Ejecutiva 12372
-          </td>
-          <td id="header_right">
-            Centro Gubernamental Roberto Sánchez Vilella<br>
-            Apartado 41119<br>
-            San Juan, Puerto Rico 00940-1119
-          </td>
-        </tr>
-      </table>
+{% include "partials/_header_jp.html" with header_revision="Medición de I+D" header_heading_line_one="CUESTIONARIO DE MEDICIÓN DE I+D" header_heading_line_two="EN ACTIVOS INTANGIBLES" header_subheading="Activos intangibles en las cuentas nacionales" %}
 {% endblock %}
 {% block form_content %}
   <!-- Main -->  
@@ -38,20 +18,20 @@
         <h2>CUESTIONARIO DE MEDICIÓN DE I+D EN ACTIVOS INTANGIBLES</h2>
         
         <h3>I. Información General de la Empresa</h3>
-        <form method="POST" action="{% url 'web_app:IP-230-qtr' %}">
+        <form method="POST" action="{% url 'web_app:Medicion-ID-archivos-intangibles' %}">
           {% csrf_token %}
             <ol>
                 <li>
                     Nombre de la empresa:
-                    <input type="text" name="nombre_empresa" style="width: 300px;">
+                    <input type="text" name="nombre_empresa" class="gastos-width-300">
                 </li>
                 <li>
                     Número EIN:
-                    <input type="text" name="numero_ein" style="width: 200px;">
+                    <input type="text" name="numero_ein" class="gastos-width-200">
                 </li>
                 <li>
                     Código NAICS de la empresa:
-                    <input type="text" name="codigo_naics" style="width: 300px;">
+                    <input type="text" name="codigo_naics" class="gastos-width-300">
                 </li>
                 <li>
                     Tamaño de la empresa:<br>
@@ -68,7 +48,7 @@
                 </li>
                 <li>
                     Año de referencia:
-                    <input type="text" name="anio_referencia" style="width: 100px;">
+                    <input type="text" name="anio_referencia" class="gastos-width-100">
                 </li>
             </ol>
             <hr>
@@ -76,27 +56,27 @@
             <ol start="7">
                 <li>
                     ¿Cuánto invirtió su empresa en I+D en el año de referencia?
-                    <span style="font-size:small">(en moneda local)</span><br>
-                    &emsp;Total: <input type="text" name="total_inversion_id" style="width: 150px;">
+                    <span class="gastos-small-text">(en moneda local)</span><br>
+                    &emsp;Total: <input type="text" name="total_inversion_id" class="gastos-width-150">
                 </li>
                 <li>
                     Desglose de los gastos de I+D:
                     <ol type="a">
                         <li>Gastos de personal en actividades de I+D: <input type="text" name="personal_id"
-                                style="width: 150px;"></li>
+                                class="gastos-width-150"></li>
                         <li>Compra de equipos y software para I+D: <input type="text" name="equipos_software_id"
-                                style="width: 150px;"></li>
+                                class="gastos-width-150"></li>
                         <li>Contratación de servicios de consultoría externa en I+D: <input type="text"
-                                name="consultoria_externa_id" style="width: 150px;"></li>
+                                name="consultoria_externa_id" class="gastos-width-150"></li>
                         <li>Materiales y suministros para I+D: <input type="text" name="materiales_id"
-                                style="width: 150px;"></li>
+                                class="gastos-width-150"></li>
                         <li>Otros gastos relacionados con I+D (especifique): <input type="text" name="otros_gastos_id"
-                                style="width: 150px;"></li>
+                                class="gastos-width-150"></li>
                     </ol>
                 </li>
                 <li>
                     ¿Cómo se financia la I+D en su empresa?
-                    <span style="font-size:small">(puede seleccionar varias opciones)</span><br>
+                    <span class="gastos-small-text">(puede seleccionar varias opciones)</span><br>
                     <input type="checkbox" name="financiacion_id" value="fondos_propios"> Fondos propios<br>
                     <input type="checkbox" name="financiacion_id" value="subvenciones_gubernamentales"> Subvenciones
                     gubernamentales<br>
@@ -104,7 +84,7 @@
                     <input type="checkbox" name="financiacion_id" value="inversionistas_externos"> Inversionistas
                     externos<br>
                     <input type="checkbox" name="financiacion_id" value="otros"> Otros (especifique): <input type="text"
-                        name="financiacion_otros" style="width: 150px;">
+                        name="financiacion_otros" class="gastos-width-150">
                 </li>
             </ol>
             <hr>
@@ -113,11 +93,11 @@
             <ol start="10">
                 <li>
                     ¿Cuántos empleados participaron en actividades de I+D durante el año de referencia?<br>
-                    &emsp;Total: <input type="text" name="total_empleados_id" style="width: 100px;"><br>
+                    &emsp;Total: <input type="text" name="total_empleados_id" class="gastos-width-100"><br>
                     &emsp;De los cuales son investigadores: <input type="text" name="investigadores_id"
-                        style="width: 100px;"><br>
-                    &emsp;Personal técnico: <input type="text" name="personal_tecnico_id" style="width: 100px;"><br>
-                    &emsp;Personal de apoyo: <input type="text" name="personal_apoyo_id" style="width: 100px;">
+                        class="gastos-width-100"><br>
+                    &emsp;Personal técnico: <input type="text" name="personal_tecnico_id" class="gastos-width-100"><br>
+                    &emsp;Personal de apoyo: <input type="text" name="personal_apoyo_id" class="gastos-width-100">
                 </li>
                 <li>
                     ¿El personal de I+D tiene formación especializada?<br>
@@ -132,7 +112,7 @@
             <ol start="13">
                 <li>
                     ¿Su empresa ha desarrollado alguno de los siguientes resultados a partir de la I+D realizada?
-                    <span style="font-size:small">(marque las opciones que correspondan)</span><br>
+                    <span class="gastos-small-text">(marque las opciones que correspondan)</span><br>
                     <input type="checkbox" name="resultados_id" value="patentes_registradas"> Patentes registradas<br>
                     <input type="checkbox" name="resultados_id" value="modelos_utilidad"> Modelos de utilidad<br>
                     <input type="checkbox" name="resultados_id" value="disenos_industriales"> Diseños industriales<br>
@@ -152,7 +132,7 @@
                 </li>
                 <li>
                     ¿Cuál ha sido el impacto de la I+D en su empresa?
-                    <span style="font-size:small">(marque las opciones que correspondan)</span><br>
+                    <span class="gastos-small-text">(marque las opciones que correspondan)</span><br>
                     <input type="checkbox" name="impacto_id" value="mejora_calidad"> Mejora en la calidad de
                     productos/servicios<br>
                     <input type="checkbox" name="impacto_id" value="reduccion_costos"> Reducción de costos<br>
@@ -189,7 +169,7 @@
             <ol start="17">
                 <li>
                     ¿Su empresa colabora con alguna de las siguientes entidades en actividades de I+D?
-                    <span style="font-size:small">(puede seleccionar varias opciones)</span><br>
+                    <span class="gastos-small-text">(puede seleccionar varias opciones)</span><br>
                     <input type="checkbox" name="colabora_entidades_id" value="universidades"> Universidades<br>
                     <input type="checkbox" name="colabora_entidades_id" value="centros_investigacion"> Centros de
                     investigación<br>
@@ -218,7 +198,7 @@
             <ol start="19">
                 <li>
                     ¿Cuáles son las principales barreras que enfrenta su empresa para invertir en I+D?
-                    <span style="font-size:small">(seleccione las 3 principales)</span><br>
+                    <span class="gastos-small-text">(seleccione las 3 principales)</span><br>
                     <input type="checkbox" name="barreras_id" value="falta_financiamiento"> Falta de financiamiento<br>
                     <input type="checkbox" name="barreras_id" value="falta_personal_capacitado"> Falta de personal
                     capacitado<br>
@@ -229,7 +209,7 @@
                     <input type="checkbox" name="barreras_id" value="regulaciones_gubernamentales"> Regulaciones
                     gubernamentales<br>
                     <input type="checkbox" name="barreras_id" value="otros"> Otros (especifique): <input type="text"
-                        name="barreras_otros" style="width: 200px;">
+                        name="barreras_otros" class="gastos-width-200">
                 </li>
                 <li>
                     ¿Tiene planes de aumentar su inversión en I+D en los próximos 3 años?<br>
@@ -248,7 +228,7 @@
                 </li>
             </ol>
         <section class = 'submit-button-container'>
-          <input type="submit" value="SUBMIT" class="submit-button"></input>
+          <input type="submit" value="SUBMIT" class="submit-button">
         </section>
         </form>
     </div> 

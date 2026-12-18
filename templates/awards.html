@@ -19,16 +19,18 @@
     <link rel="stylesheet" href="{% static 'css/website.css' %}" />
 
     <!-- JS -->
-     <script> window.API_URL = "{{ api|escapejs }}";</script>
+     <script src="{% static 'js/pages/api-url-config.js' %}" data-api-url="{{ api }}"></script>
     <script src="{% static 'js/exportcsv.js' %}" defer></script>
     <script src="{% static 'js/resetSession.js' %}"></script>
-  </head>
+  
+<link rel="stylesheet" href="{% static 'css/template_inline_utilities.css' %}">
+</head>
 
   <body>
 
     <!-- NAVIGATION -->
     <div class="container">
-        <div class="burger" onclick="toggleBurgerMenu()">
+        <div class="burger" data-menu-toggle>
             <span></span>
             <span></span>
             <span></span>
@@ -63,8 +65,7 @@
             <section id="buttons">
               <section id="dropdowns">
                   <label id="drop_title" for="frequency_2">Frecuencia:</label>
-                  <select name="frequency_2" id="frequency_2"
-                      onchange="updateSecondDropdown();">
+                  <select name="frequency_2" id="frequency_2" data-page-actions-change="[{&quot;name&quot;:&quot;updateSecondDropdown&quot;,&quot;args&quot;:[]}]">
                       <option value="Yearly" {% if selected_frequency_2 == "yearly" %}selected{% endif %}>Yearly</option>
                       <option value="Monthly" {% if selected_frequency_2 == "monthly" %}selected{% endif %}>Monthly</option>
                       <option value="Quarterly" {% if selected_frequency_2 == "quarterly" %}selected{% endif %}>Quarterly</option>
@@ -78,11 +79,11 @@
                   {% endfor %}
               </select>
               <button id="submit" type="submit">Submit</button>
-              <button type="button" id="submit_3" onclick="downloadCSV('frequency_2','agencies','files/index/awards/secter')" title="Descargar archivo CSV gastos gobierno federal">Descargar CSV</button>
+              <button type="button" id="submit_3" title="Descargar archivo CSV gastos gobierno federal" data-page-actions-click="[{&quot;name&quot;:&quot;downloadCSV&quot;,&quot;args&quot;:[&quot;frequency_2&quot;,&quot;agencies&quot;,&quot;files/index/awards/secter&quot;]}]">Descargar CSV</button>
           </section>
         </div>
 
-      <div style="padding-right: 50px;" class="graph-container">
+      <div class="graph-container inline-style-e98dbcfde9">
         {{ sectergraph|safe }}
       </div>
 
@@ -94,8 +95,7 @@
                             <section id="buttons">
                               <section id="dropdowns">
                                   <label id="drop_title" for="frequency">Frecuencia:</label>
-                                  <select name="frequency" id="frequency"
-                                      onchange="updateSecondDropdown();">
+                                  <select name="frequency" id="frequency" data-page-actions-change="[{&quot;name&quot;:&quot;updateSecondDropdown&quot;,&quot;args&quot;:[]}]">
                                       <option value="Yearly" {% if selected_frequency == "yearly" %}selected{% endif %}>Yearly</option>
                                       <option value="Monthly" {% if selected_frequency == "monthly" %}selected{% endif %}>Monthly</option>
                                       <option value="Quarterly" {% if selected_frequency == "quarterly" %}selected{% endif %}>Quarterly</option>
@@ -128,7 +128,7 @@
                                   {% endfor %}
                               </select>
                               <button id="submit" type="submit">Submit</button>
-                              <button type="button" id="submit_3" onclick="downloadAwardsCategoryCSV('frequency','second_dropdown', 'third_dropdown', 'categories', 'files/index/awards/category')" title="Descargar archivo CSV gastos gobierno federal">Descargar CSV</button>
+                              <button type="button" id="submit_3" title="Descargar archivo CSV gastos gobierno federal" data-page-actions-click="[{&quot;name&quot;:&quot;downloadAwardsCategoryCSV&quot;,&quot;args&quot;:[&quot;frequency&quot;,&quot;second_dropdown&quot;,&quot;third_dropdown&quot;,&quot;categories&quot;,&quot;files/index/awards/category&quot;]}]">Descargar CSV</button>
                           </section>
                       </section>                                
                   </div>
@@ -195,7 +195,7 @@
               <section class="maps">
                 <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3784.7501887340845!2d-66.0698374248245!3d18.
                                         449648171336893!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c036f497801a7b7%3A0x68ace32a0663b72f!2sGov
-                                        ernor%20Roberto%20S%C3%A1nchez%20Vilella%20Government%20Center!5e0!3m2!1sen!2sus!4v1717000266481!5m2!1sen!2sus" width="490" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                                        ernor%20Roberto%20S%C3%A1nchez%20Vilella%20Government%20Center!5e0!3m2!1sen!2sus!4v1717000266481!5m2!1sen!2sus" width="490" height="200" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="inline-style-156f3d454d"></iframe>
               </section>
             </div>
           </div>
@@ -203,93 +203,7 @@
       </main>
     </footer>
     <script src="{% static 'js/header_menu.js' %}"></script>
-    <script>
-        function updateSecondDropdown() {
-            const frequency = document.getElementById('frequency').value;
-            const secondDropdown = document.getElementById('second_dropdown');
-            const thirdDropdown = document.getElementById('third_dropdown');
-            const thirdDropdownLabel = document.querySelector('label[for="third_dropdown"]'); // Select the label for "Año"
-
-            // Clear existing options
-            secondDropdown.innerHTML = '';
-            thirdDropdown.innerHTML = '';
-
-            let options = [];
-            let options2 = [];
-
-            // Logic for second dropdown options
-            if (frequency === 'Yearly' || frequency === 'Fiscal') {
-                options = Array.from({ length: 16 }, (_, i) => ({ value: 2009 + i, text: 2009 + i }));
-
-                // Hide third dropdown and label
-                thirdDropdown.style.display = 'none';
-                thirdDropdownLabel.style.display = 'none';
-            } else if (frequency === 'Monthly' || frequency === 'Quarterly') {
-                // Show third dropdown and label
-                thirdDropdown.style.display = 'inline';
-                thirdDropdownLabel.style.display = 'inline';
-
-                if (frequency === 'Monthly') {
-                    options = [
-                        { value: 1, text: 'January' },
-                        { value: 2, text: 'February' },
-                        { value: 3, text: 'March' },
-                        { value: 4, text: 'April' },
-                        { value: 5, text: 'May' },
-                        { value: 6, text: 'June' },
-                        { value: 7, text: 'July' },
-                        { value: 8, text: 'August' },
-                        { value: 9, text: 'September' },
-                        { value: 10, text: 'October' },
-                        { value: 11, text: 'November' },
-                        { value: 12, text: 'December' }
-                    ];
-                } else {
-                    options = [
-                        { value: 1, text: 'Qtr 1' },
-                        { value: 2, text: 'Qtr 2' },
-                        { value: 3, text: 'Qtr 3' },
-                        { value: 4, text: 'Qtr 4' }
-                    ];
-                }
-
-                options2 = Array.from({ length: 16 }, (_, i) => ({ value: 2009 + i, text: 2009 + i }));
-            }
-
-            // Populate second dropdown
-            const selectedSecondDropdown = "{{ selected_second_dropdown }}"; 
-
-            options.forEach(option => {
-                const opt = document.createElement('option');
-                opt.value = option.value;
-                opt.text = option.text;
-                if (String(option.value) === selectedSecondDropdown) {
-                    opt.selected = true;
-                }
-                secondDropdown.appendChild(opt);
-            });
-
-            const selectedThirdDropdown = "{{ selected_third_dropdown }}"; 
-
-            // Populate third dropdown if 'Monthly' or 'Quarterly'
-            if (frequency === 'Monthly' || frequency === 'Quarterly') {
-                options2.forEach(option => {
-                    const opt = document.createElement('option');
-                    opt.value = option.value;
-                    opt.text = option.text;
-                    if (String(option.value) === selectedThirdDropdown) {
-                        opt.selected = true;
-                    }
-                    thirdDropdown.appendChild(opt);
-                });
-            }
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            updateSecondDropdown();  // Initialize dropdowns on page load
-        });
-
-        document.getElementById('frequency').addEventListener('change', updateSecondDropdown);
-    </script>
-  </body>
+    <script src="{% static 'js/pages/dropdown-state-init.js' %}" data-selected-second-dropdown="{{ selected_second_dropdown }}" data-selected-third-dropdown="{{ selected_third_dropdown }}"></script>
+  <script src="{% static 'js/pages/page_actions.js' %}"></script>
+</body>
 </html>

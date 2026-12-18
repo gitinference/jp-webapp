@@ -2,12 +2,10 @@
 {% load static %}
 {% block title %}IP-310 Manufactura{% endblock %}
 {% block cssheader %}
-<link rel="stylesheet" href="{% static 'css/forms/ingreso_neto/IP-310.css' %}" />
+<link rel="stylesheet" href="{% static 'css/forms/ingreso_neto/IP-310.css' %}">
 {% endblock %}
-
-<!--header-->
 {% block header %}
-      <table>
+<table>
         <tr>
           <td id="header_left">
             IP-310<br>
@@ -37,9 +35,8 @@
       </table>
 {% endblock %}
 {% block form_content %}
-  <!-- Main -->    
-    <main>
-      <form method="POST" action="{% url 'web_app:IP-310' %}">
+  <main>
+<form method="POST" action="{% url 'web_app:IP-310' %}">
         {% csrf_token %}
         <section>
           <div class="body_header">
@@ -64,7 +61,7 @@
           <!-- DIV 1 -->
           <div>
             <strong>1. Numero de Seguro Social / Social Security Number:</strong>
-            <input class="text-box space-between" id="text-box-1" name="ssn" placeholder="ssn" required></input>
+            <input class="text-box space-between" id="text-box-1" name="ssn" placeholder="ssn" required>
             
             <div class="first_div_container">
               <strong>Tel:</strong> 
@@ -164,13 +161,13 @@
           <div class="section_divider_2" id="label">
             Año - Year
             <br>
-            <input type="number" id="year" name="start_year" min="1000" max="9999" placeholder="year" required></input>
+            <input type="number" id="year" name="start_year" min="1000" max="9999" placeholder="year" required>
           </div>
 
           <div class="section_divider_3" id="label">
             Año - Year
             <br>
-            <input type="number" id="year" name="end_year" min="1000" max="9999" placeholder="year" required></input>
+            <input type="number" id="year" name="end_year" min="1000" max="9999" placeholder="year" required>
         </section>
 
         <section class="second_section">
@@ -484,7 +481,7 @@
         <section>
           <div class="big-box-bottom">
             <div class="left-signature">
-              <input id="signature" name="signature" placeholder="Nombre" required></input> <!-- Signature Input -->
+              <input id="signature" name="signature" placeholder="Nombre" required> <!-- Signature Input -->
               <hr> <!-- Signature Line -->
               <p>
                 Nombre de persona que suministra la información<br>
@@ -493,7 +490,7 @@
             </div>
 
             <div class="right-signature">
-              <input id="signature" name="rank" placeholder="Rango" required></input> <!-- Signature Input -->
+              <input id="signature" name="rank" placeholder="Rango" required> <!-- Signature Input -->
               <hr> <!-- Signature Line -->
               <p>
                 Rango o posición que ocupa en la empresa<br>
@@ -504,8 +501,10 @@
         </section>
 
         <section class = 'submit-button-container'>
-          <input type="submit" value="SUBMIT" class="submit-button"></input>
+          <input type="submit" value="SUBMIT" class="submit-button">
         </section>
       <form>
-    </main>
+          </form>
+      </form>
+  </main>
 {% endblock %}

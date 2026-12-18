@@ -1,0 +1,23 @@
+.content-wrapper {
+            max-width: 2000px; 
+            margin: 0 auto;  
+            padding: 0 1rem;
+        }
+        .content-wrapper * {
+            text-align: left;
+        }
+        
+        #vis.vega-embed,
+        #graph {
+            width: 100%;
+            margin-top: 18px; 
+        }
+        .content-wrapper h1,
+        .content-wrapper .main_content {
+            margin-left: 0 !important;
+            padding-left: 0 !important;
+        }
+        .graph_container h2 {
+            text-align: left;
+            margin-left: 0;
+        }

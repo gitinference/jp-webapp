@@ -6,40 +6,20 @@
 {% endblock %}
 
     
-    <link rel="stylesheet" href="{% static 'css/website.css' %}" />
-  </head>
+
 
 {% block header %}
-      <table>
-        <tr>
-          <td id="header_left">
-            JP-304 Rev.<br>
-            Junta de Planificación<br>
-            Subprograma de Análisis Económico
-          </td>
-          <td id="header_center">
-            <img src="{% static 'images/JP_poster.jpg' %}" alt="Logo JP" id="header_image"><br>
-            <b>RELACIÓN DE APORTACIONES FEDERALES APROBADAS,<br>
-                RECIBIDAS Y GASTADAS</b><br>
-            Orden Ejecutiva 12372
-          </td>
-          <td id="header_right">
-            Centro Gubernamental Roberto Sánchez Vilella<br>
-            Apartado 41119<br>
-            San Juan, Puerto Rico 00940-1119
-          </td>
-        </tr>
-      </table>
+{% include "partials/_header_jp.html" with header_revision="JP-304 Rev." header_heading_line_one="RELACIÓN DE APORTACIONES FEDERALES APROBADAS," header_heading_line_two="RECIBIDAS Y GASTADAS" header_subheading="Orden Ejecutiva 12372" %}
 {% endblock %}
 {% block form_content %}
   <!-- Main -->  
     <main>
       <div class="form-contenedor">
-        <h2 style="margin-bottom: 8px;">
+        <h2 class="gastos-question-title">
             CUESTIONARIO PARA MEDIR CONCESIONES PARA RECURSOS NATURALES COMO ACTIVOS INTANGIBLES EN LAS CUENTAS
             NACIONALES
         </h2>
-        <p style="text-align: center; font-size: 1.06em; margin-top: 0; margin-bottom: 30px;">
+        <p class="gastos-question-intro">
             Este cuestionario tiene como objetivo recopilar información sobre la inversión, gestión y valoración de
             <b>concesiones para recursos naturales</b> (minería, pesca, espectro radioeléctrico, etc.) como activos
             intangibles en las cuentas nacionales.
@@ -51,15 +31,15 @@
                       <ol>
                 <li>
                     <b>Nombre de la empresa:</b>
-                    <input type="text" name="nombre_empresa" style="width: 340px;">
+                    <input type="text" name="nombre_empresa" class="gastos-width-340">
                 </li>
                 <li>
                     <b>EIN:</b>
-                    <input type="text" name="ein" style="width: 220px;">
+                    <input type="text" name="ein" class="gastos-width-220">
                 </li>
                 <li>
                     <b>NAICS:</b>
-                    <input type="text" name="naics" style="width: 220px;">
+                    <input type="text" name="naics" class="gastos-width-220">
                 </li>
                 <li>
                     <b>Tamaño de la empresa:</b><br>
@@ -70,7 +50,7 @@
                 </li>
                 <li>
                     <b>Año de referencia:</b>
-                    <input type="text" name="anio_referencia" style="width: 120px;">
+                    <input type="text" name="anio_referencia" class="gastos-width-120">
                 </li>
                 <li>
                     <b>Tipo de concesión que posee la empresa:</b><br>
@@ -81,7 +61,7 @@
                     <input type="checkbox" name="tipo_concesion" value="recursos_forestales"> Recursos forestales<br>
                     <input type="checkbox" name="tipo_concesion" value="recursos_hidricos"> Recursos hídricos<br>
                     <input type="checkbox" name="tipo_concesion" value="otros"> Otros (especifique):
-                    <input type="text" name="tipo_concesion_otros" style="width:180px;">
+                    <input type="text" name="tipo_concesion_otros" class="gastos-width-180">
                 </li>
             </ol>
             <hr>
@@ -90,27 +70,27 @@
                 <li>
                     <b>¿Cuál es el monto total invertido en la concesión de recursos naturales durante el año de
                         referencia?</b>
-                    <span style="font-size:small;">(en moneda local)</span><br>
-                    &emsp;Total: <input type="text" name="total_invertido_concesion" style="width: 160px;">
+                    <span class="gastos-small-text">(en moneda local)</span><br>
+                    &emsp;Total: <input type="text" name="total_invertido_concesion" class="gastos-width-160">
                 </li>
                 <li>
                     <b>¿Cuáles fueron los principales conceptos de inversión relacionados con la concesión?</b><br>
                     <input type="checkbox" name="concepto_inversion" value="pago_inicial"> Pago inicial por la
                     concesión:
-                    <input type="text" name="pago_inicial" style="width: 150px;"><br>
+                    <input type="text" name="pago_inicial" class="gastos-width-150"><br>
                     <input type="checkbox" name="concepto_inversion" value="derechos_explotacion"> Derechos de
                     explotación periódicos:
-                    <input type="text" name="derechos_explotacion" style="width: 150px;"><br>
+                    <input type="text" name="derechos_explotacion" class="gastos-width-150"><br>
                     <input type="checkbox" name="concepto_inversion" value="impacto_ambiental"> Estudios de impacto
                     ambiental:
-                    <input type="text" name="impacto_ambiental" style="width: 150px;"><br>
+                    <input type="text" name="impacto_ambiental" class="gastos-width-150"><br>
                     <input type="checkbox" name="concepto_inversion" value="tecnologia_equipos"> Tecnología y equipos
                     especializados:
-                    <input type="text" name="tecnologia_equipos" style="width: 150px;"><br>
+                    <input type="text" name="tecnologia_equipos" class="gastos-width-150"><br>
                     <input type="checkbox" name="concepto_inversion" value="asesoria"> Asesoría legal y administrativa:
-                    <input type="text" name="asesoria" style="width: 150px;"><br>
+                    <input type="text" name="asesoria" class="gastos-width-150"><br>
                     <input type="checkbox" name="concepto_inversion" value="otros"> Otros (especifique):
-                    <input type="text" name="otros_concepto" style="width: 150px;">
+                    <input type="text" name="otros_concepto" class="gastos-width-150">
                 </li>
                 <li>
                     <b>¿Cuál es la fuente de financiamiento de la concesión?</b><br>
@@ -122,7 +102,7 @@
                     <input type="checkbox" name="fuente_financiamiento" value="subvenciones"> Subvenciones
                     gubernamentales<br>
                     <input type="checkbox" name="fuente_financiamiento" value="otros"> Otros (especifique):
-                    <input type="text" name="fuente_financiamiento_otros" style="width: 150px;">
+                    <input type="text" name="fuente_financiamiento_otros" class="gastos-width-150">
                 </li>
             </ol>
             <hr>
@@ -165,7 +145,7 @@
                     (VPN) de los flujos futuros<br>
                     <input type="checkbox" name="metodo_valoracion" value="valor_mercado"> Valor de mercado<br>
                     <input type="checkbox" name="metodo_valoracion" value="otros"> Otros (especifique): <input
-                        type="text" name="metodo_valoracion_otros" style="width:180px;">
+                        type="text" name="metodo_valoracion_otros" class="gastos-width-180">
                 </li>
                 <li>
                     <b>¿La empresa ha realizado revalorizaciones de la concesión?</b><br>
@@ -199,7 +179,7 @@
                     <input type="checkbox" name="fuentes_ingresos" value="servicios_complementarios"> Servicios
                     complementarios relacionados con la concesión<br>
                     <input type="checkbox" name="fuentes_ingresos" value="otros"> Otros (especifique): <input
-                        type="text" name="fuentes_ingresos_otros" style="width:180px;">
+                        type="text" name="fuentes_ingresos_otros" class="gastos-width-180">
                 </li>
                 <li>
                     <b>¿La empresa ha realizado exportaciones relacionadas con la concesión?</b><br>
@@ -223,7 +203,7 @@
                     <input type="checkbox" name="costos_operativos" value="seguridad_vigilancia"> Seguridad y vigilancia
                     del área concesionada<br>
                     <input type="checkbox" name="costos_operativos" value="otros"> Otros (especifique): <input
-                        type="text" name="costos_operativos_otros" style="width:180px;">
+                        type="text" name="costos_operativos_otros" class="gastos-width-180">
                 </li>
                 <li>
                     <b>¿Cuáles son las principales obligaciones legales asociadas a la concesión?</b><br>
@@ -235,6 +215,7 @@
                     Responsabilidad social corporativa<br>
                     <input type="checkbox" name="obligaciones_legales" value="cumplimiento_limites_explotacion">
                     Cumplimiento de límites de explotación<br>
+                </li>
             </ol>
             <hr>
             <h3>VII. Riesgos y Desafíos</h3>
@@ -250,7 +231,7 @@
                     <input type="checkbox" name="riesgos" value="inestabilidad_politica"> Inestabilidad política o
                     social<br>
                     <input type="checkbox" name="riesgos" value="otros"> Otros (especifique): <input type="text"
-                        name="riesgos_otros" style="width:180px;">
+                        name="riesgos_otros" class="gastos-width-180">
                 </li>
                 <li>
                     <b>¿Ha implementado la empresa estrategias para mitigar estos riesgos?</b><br>
@@ -290,12 +271,12 @@
                 <li>
                     <b>¿Desea proporcionar algún comentario adicional sobre la gestión de concesiones en su
                         empresa?</b><br>
-                    <textarea name="comentarios_adicionales" rows="3" style="width: 80%;"></textarea>
+                    <textarea name="comentarios_adicionales" rows="3" class="gastos-width-80"></textarea>
                 </li>
             </ol>
 
         <section class = 'submit-button-container'>
-          <input type="submit" value="SUBMIT" class="submit-button"></input>
+          <input type="submit" value="SUBMIT" class="submit-button">
         </section>
         </form>
     </div> 

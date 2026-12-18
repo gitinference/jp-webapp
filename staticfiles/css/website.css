@@ -2,7 +2,7 @@
     font-family: Arial, Helvetica, sans-serif;
 }
 
-main {
+main, .footer-main {
     max-width: 100%;
     width: 1500px;
     margin: 0 auto;
@@ -328,6 +328,13 @@ footer p {
 
 .maps {
     padding-top: 50px;
+}
+
+.footer-map {
+    width: 490px;
+    height: 200px;
+    max-width: 100%;
+    border: 0;
 }
 
 .custom-link {

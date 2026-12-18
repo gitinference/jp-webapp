@@ -7,39 +7,10 @@
 
 
 {% block header %}
-      <table>
-        <tr>
-          <td id="header_left">
-            IP-220<br>
-            Gobierno de Puerto Rico<br>
-            OFICINA DEL GOBERNADOR<br>
-            Junta de Planificación<br>
-            Subprograma de Análisis Económico<br>
-            PO BOX 41119<br>
-            SAN JUAN PR  00940-1119<br>
-          </td>
-          <td id="header_center">
-            <img src="{% static 'images/JP_poster.jpg' %}" alt="Logo Junta Planificación" id="header_image"/><br>
-            UTILIDADES<br>
-            UTILITIES<br>
-            quaterly
-          </td>
-          <td id="header_right">
-            Goverment of Puerto Rico<br>
-            OFFICE OF THE GOVERNOR<br>
-            Puerto Rico Planning Board<br>
-            Subprogram of Economic Analysis<br>
-            PO BOX 41119<br>
-            SAN JUAN PR  00940-1119<br>
-            Tel. (787) 722-1970<br>
-            Fax. (787) 727-8046<br>
-            <a href="mailto:santiago_m@jp.pr.gov" class="custom-link">santiago_m@jp.pr.gov</a><br>
-          </td>
-        </tr>
-      </table>
+  {% include "partials/_quarterly_income_header.html" with form_code="IP-220" heading_es="UTILIDADES" heading_en="UTILITIES" %}
 {% endblock %}
 {% block form_content %}
-  <!-- Main -->  
+    
     <main>
       <form method="POST" action="{% url 'web_app:IP-220' %}">
         {% csrf_token %}
@@ -63,69 +34,69 @@
         <div class="custom-line"></div>
 
         <section class="first_section">
-          <!-- DIV 1 -->
+          
           <div>
             <strong>1. Numero de Seguro Social / Social Security Number:</strong>
-            <input class="text-box space-between" id="text-box-1" name="ssn" placeholder="ssn" required></input>
+            <input class="text-box space-between" id="text-box-1" name="ssn" placeholder="ssn" required>
             
             <div class="first_div_container">
               <strong>Tel:</strong> 
-              <input type="tel" class="text-box space-between" id="text-box-1-2" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" minlength="12" maxlength="12" name="tel" placeholder="123-456-7890" required>
+              <input type="tel" class="text-box space-between text-box-1-2" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" minlength="12" maxlength="12" name="tel" placeholder="123-456-7890" required>
               
               <strong>Fax:</strong> 
-              <input type="tel" class="text-box space-between" id="text-box-1-2" minlength="12" maxlength="12" name="fax" placeholder="123-456-7890">
+              <input type="tel" class="text-box space-between text-box-1-2" minlength="12" maxlength="12" name="fax" placeholder="123-456-7890">
             </div>
           </div>
 
-          <!-- DIV 2 -->
+          
           <div class="second_div">
             <strong>2. Forma legal de organización: - Legal form of organization:</strong>
             <br>
             <div id="options_container" class="second_div_container">
-              <input type="radio" id="radio-1" name="legal_form" value="Corporación/Corporation">Corporación / Corporation
-              <input type="radio" id="radio-1" name="legal_form" value="Sociedad/Partnership">Sociedad / Partnership
-              <input type="radio" id="radio-1" name="legal_form" value="Cooperativa/Cooperativa">Cooperativa / Cooperativa
+              <input type="radio" name="legal_form" value="Corporación/Corporation" class="radio-1">Corporación / Corporation
+              <input type="radio" name="legal_form" value="Sociedad/Partnership" class="radio-1">Sociedad / Partnership
+              <input type="radio" name="legal_form" value="Cooperativa/Cooperativa" class="radio-1">Cooperativa / Cooperativa
               <br>
-              <input type="radio" id="radio-1" name="legal_form" value="Empresa Individual/Individual enterprise">Empresa Individual / Individual enterprise
-              <input type="radio" id="radio-1" name="legal_form" value="Empresa sin fines pecuniarios/Nonprofit organization">Empresa sin fines pecuniarios / Nonprofit organization
+              <input type="radio" name="legal_form" value="Empresa Individual/Individual enterprise" class="radio-1">Empresa Individual / Individual enterprise
+              <input type="radio" name="legal_form" value="Empresa sin fines pecuniarios/Nonprofit organization" class="radio-1">Empresa sin fines pecuniarios / Nonprofit organization
             </div>
           </div>
 
-          <!-- DIV 3 -->
+          
           <div class="third_div">
               <strong>3. Corporaciones Extranjeras Controladas (CEC)/Controlled Foreign Corporations:</strong>
-              <input type="radio" id="radio-2" name="cfc" value="Si">Si
-              <input type="radio" id="radio-2" name="cfc" value="No">No
+              <input type="radio" name="cfc" value="Si" class="radio-2">Si
+              <input type="radio" name="cfc" value="No" class="radio-2">No
           </div>
 
-          <!-- DIV 4 -->
+          
           <div class="fourth_div">
             <strong>4. Clase de negocio/Type of business:</strong>
             <input class="text-box space-between" id="text-box-4" name="business_type" placeholder="Enter your text here..." required>
           </div>
 
-          <!-- DIV 5 -->
+          
           <div class="fifth_div">
             <strong>5. Describa brevemente la función principal del negocio/Explain briefly the main function of the business activity:</strong>
             <br>
             <textarea class="text-box space-between" id="text-box-5" name="business_function" placeholder="Enter your text here..." required></textarea>
           </div>
 
-          <!-- DIV 6 -->
+          
           <div class="six_div">
             <strong>6. ¿Opera sucursuales esta firma? - Do you have branch operations?</strong>
-            <input type="radio" id="radio-3" name="branches" value="Si">Si
-            <input type="radio" id="radio-3" name="branches" value="No">No
+            <input type="radio" name="branches" value="Si" class="radio-3">Si
+            <input type="radio" name="branches" value="No" class="radio-3">No
             <br>
             <br>
             &emsp;En caso afirmativo indique si:
             <br>
-            <input type="radio" id="radio-1" name="branches_yes" value="todas las sucursales/all branches">La información suminstrada cubre todas las sucursales / The information provided includes all branches
+            <input type="radio" name="branches_yes" value="todas las sucursales/all branches" class="radio-1">La información suminstrada cubre todas las sucursales / The information provided includes all branches
             <br>
-            <input type="radio" id="radio-1" name="branches_yes" value="este establecimiento/this branch only">La información suministrada cubre este establecimiento / The information provided includes this branch only
+            <input type="radio" name="branches_yes" value="este establecimiento/this branch only" class="radio-1">La información suministrada cubre este establecimiento / The information provided includes this branch only
           </div>
           
-          <!-- DIV 7 -->
+          
           <div class="seven_div">
             <strong>7. Fecha de cierre de sus libros - Your accounting period closing date:</strong>
             <input type="month" id="date" name="closing_date" required/>
@@ -135,7 +106,7 @@
             The information requested refers to operations in Puerto Rico only
           </div>
 
-          <!-- DIV 8 -->
+          
           <div class="eight_div">
             <strong>8. Favor de detallar la siguiente información - Please provide the following information:</strong>
           </div>
@@ -148,27 +119,12 @@
           <div class="custom-line"></div>
         </section>
 
-        <section class="divider-container">
-          <div class="section_divider_1" id="label">
-            Partida - Item
-          </div>
-
-
-          <div class="section_divider_3" id="label"> 
-            <select id="quater_select"name="dropdown_fiscal_year_1">
-                <option value="">Select Trimester</option>
-                <option value="Q1-(Jan-Mar)">Q1-(Jan-Mar)</option>
-                <option value="Q2-(Apr-Jun)">Q2-(Apr-Jun)</option>
-                <option value="Q3-(Jul-Sep)">Q3-(Jul-Sep)</option>
-                <option value="Q4-(Oct-Dec)">Q4-(Oct-Dec)</option>
-            </select>
-            <input type="number" id="year" name="end_year" min="1000" max="9999" placeholder="year" required></input>
-        </section>
+        {% include "partials/_quarterly_income_period.html" %}
 
         <section class="second_section">
-          <!-- SECTION A -->
+          
           <div class="section">
-            <h2>A. Ingresos - Income</h2></label>
+            <h2>A. Ingresos - Income</h2>
 
             <div class="item">
                 <label>1. Venta de servicios - Sale of services</label>
@@ -211,10 +167,10 @@
             </div>
           </div>
 
-          <!-- SECTION B -->
+          
           <div class="section">
             <div>
-              <label><h2>B. Gastos - Expenses</h2></label>
+              <h2>B. Gastos - Expenses</h2>
             </div>
 
             <div class="item">
@@ -278,11 +234,11 @@
             </div>
           </div>
           
-          <!-- SECTION C -->
+          
           <div class="section">
-            <div id="title" class="item">
-              <label><h2>C. Ganancia o pérdida neta ( + ó - ) - Net profit or loss <br>&emsp;( + or - )</h2></label>
-              <input class="title-inputs" id="title-inputs" type="number" name="net_profit_12" placeholder="$" required>
+            <div class="item title">
+              <h2>C. Ganancia o pérdida neta ( + ó - ) - Net profit or loss <br>&emsp;( + or - )</h2>
+              <input class="title-inputs" type="number" name="net_profit_12" placeholder="$" required>
             </div>
 
             <div class="item">
@@ -296,11 +252,11 @@
             </div>
           </div>
 
-          <!-- SECTION D -->
+          
           <div class="section">
-            <div id="title" class="item">
-                <label><h2>D. Impuesto sobre ventas y uso retenido - Sales and <br> &emsp;use tax Withheld</h2></label>
-                <input id="title-inputs" type="number" name="withheld_tax_12" placeholder="$" required>
+            <div class="item title">
+                <h2>D. Impuesto sobre ventas y uso retenido - Sales and <br> &emsp;use tax Withheld</h2>
+                <input type="number" name="withheld_tax_12" placeholder="$" required class="title-inputs">
             </div>
           </div>
         </section>
@@ -316,8 +272,8 @@
         <section>
           <div class="big-box-bottom">
             <div class="left-signature">
-              <input id="signature" name="signature" placeholder="Nombre" required></input> <!-- Signature Input -->
-              <hr> <!-- Signature Line -->
+              <input name="signature" placeholder="Nombre" required class="signature"> 
+              <hr> 
               <p>
                 Nombre de persona que suministra la información<br>
                 Name of person furnishing information<br>
@@ -325,8 +281,8 @@
             </div>
 
             <div class="right-signature">
-              <input id="signature" name="rank" placeholder="Rango" required></input> <!-- Signature Input -->
-              <hr> <!-- Signature Line -->
+              <input name="rank" placeholder="Rango" required class="signature"> 
+              <hr> 
               <p>
                 Rango o posición que ocupa en la empresa<br>
                 Rank or position<br>
@@ -336,8 +292,8 @@
         </section>
 
         <section class = 'submit-button-container'>
-          <input type="submit" value="SUBMIT" class="submit-button"></input>
+          <input type="submit" value="SUBMIT" class="submit-button">
         </section>
-      <form>
+      </form>
     </main>
 {% endblock %}

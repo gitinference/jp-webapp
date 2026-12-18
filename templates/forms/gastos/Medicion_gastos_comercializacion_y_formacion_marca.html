@@ -6,38 +6,18 @@
 {% endblock %}
 
     
-    <link rel="stylesheet" href="{% static 'css/website.css' %}" />
-  </head>
+
 
 {% block header %}
-      <table>
-        <tr>
-          <td id="header_left">
-            JP-304 Rev.<br>
-            Junta de Planificación<br>
-            Subprograma de Análisis Económico
-          </td>
-          <td id="header_center">
-            <img src="{% static 'images/JP_poster.jpg' %}" alt="Logo JP" id="header_image"><br>
-            <b>RELACIÓN DE APORTACIONES FEDERALES APROBADAS,<br>
-                RECIBIDAS Y GASTADAS</b><br>
-            Orden Ejecutiva 12372
-          </td>
-          <td id="header_right">
-            Centro Gubernamental Roberto Sánchez Vilella<br>
-            Apartado 41119<br>
-            San Juan, Puerto Rico 00940-1119
-          </td>
-        </tr>
-      </table>
+{% include "partials/_header_jp.html" with header_revision="JP-304 Rev." header_heading_line_one="RELACIÓN DE APORTACIONES FEDERALES APROBADAS," header_heading_line_two="RECIBIDAS Y GASTADAS" header_subheading="Orden Ejecutiva 12372" %}
 {% endblock %}
 {% block form_content %}
   <!-- Main -->  
     <main>
       <div class="form-contenedor">
-        <h2 style="margin-bottom: 8px;">CUESTIONARIO PARA MEDIR LOS GASTOS DE COMERCIALIZACIÓN Y FORMACIÓN DE MARCA COMO
+        <h2 class="gastos-question-title">CUESTIONARIO PARA MEDIR LOS GASTOS DE COMERCIALIZACIÓN Y FORMACIÓN DE MARCA COMO
             ACTIVOS INTANGIBLES EN LAS CUENTAS NACIONALES </h2>
-        <p style="text-align: center; font-size: 1.06em; margin-top: 0; margin-bottom: 30px;">
+        <p class="gastos-question-intro">
             Este cuestionario tiene como objetivo recopilar información sobre la inversión, gestión y beneficios
             económicos futuros asociados a los <b>gastos de comercialización y formación de marca</b>, con el fin de
             evaluar su clasificación como activos intangibles en las cuentas nacionales. La información proporcionada
@@ -51,15 +31,15 @@
             <ol>
                 <li>
                     <b>Nombre de la empresa:</b>
-                    <input type="text" name="nombre_empresa" style="width:320px;">
+                    <input type="text" name="nombre_empresa" class="gastos-width-320">
                 </li>
                 <li>
                     <b>EIN:</b>
-                    <input type="text" name="ein" style="width:130px;">
+                    <input type="text" name="ein" class="gastos-width-130">
                 </li>
                 <li>
                     <b>NAICS:</b>
-                    <input type="text" name="naics" style="width:150px;">
+                    <input type="text" name="naics" class="gastos-width-150">
                 </li>
                 <li>
                     <b>Tamaño de la empresa:</b><br>
@@ -70,7 +50,7 @@
                 </li>
                 <li>
                     <b>Año de referencia:</b>
-                    <input type="text" name="anio_referencia" style="width:90px;">
+                    <input type="text" name="anio_referencia" class="gastos-width-90">
                 </li>
                 <li>
                     <b>¿Su empresa ha realizado inversiones en comercialización y formación de marca en el año de
@@ -86,8 +66,8 @@
                 <li>
                     <b>¿Cuál fue el monto total invertido en actividades de comercialización y formación de marca
                         durante el año de referencia?</b>
-                    <span style="font-size:small;">(en moneda local)</span><br>
-                    &emsp;Total: <input type="text" name="total_inversion_marca" style="width:160px;">
+                    <span class="gastos-small-text">(en moneda local)</span><br>
+                    &emsp;Total: <input type="text" name="total_inversion_marca" class="gastos-width-160">
                 </li>
                 <li>
                     <b>¿En qué áreas se realizaron las inversiones en comercialización y formación de marca?</b><br>
@@ -106,7 +86,7 @@
                     <input type="checkbox" name="areas_inversion" value="formacion_equipo"> Formación y capacitación del
                     equipo comercial<br>
                     <input type="checkbox" name="areas_inversion" value="otros"> Otros (especifique): <input type="text"
-                        name="areas_inversion_otros" style="width:180px;">
+                        name="areas_inversion_otros" class="gastos-width-180">
                 </li>
                 <li>
                     <b>¿Cómo financió la empresa estas inversiones?</b><br>
@@ -118,7 +98,7 @@
                     <input type="checkbox" name="financiacion_inversion" value="subvenciones"> Subvenciones
                     gubernamentales<br>
                     <input type="checkbox" name="financiacion_inversion" value="otros"> Otros (especifique): <input
-                        type="text" name="financiacion_inversion_otros" style="width:180px;">
+                        type="text" name="financiacion_inversion_otros" class="gastos-width-180">
                 </li>
             </ol>
             <hr>
@@ -144,7 +124,7 @@
                     <input type="checkbox" name="materializacion_beneficios" value="reduccion_costos"> Reducción de
                     costos de adquisición de clientes<br>
                     <input type="checkbox" name="materializacion_beneficios" value="otros"> Otros (especifique): <input
-                        type="text" name="materializacion_beneficios_otros" style="width:180px;">
+                        type="text" name="materializacion_beneficios_otros" class="gastos-width-180">
                 </li>
                 <li>
                     <b>¿La empresa puede medir de manera precisa los beneficios generados por las actividades de
@@ -182,7 +162,7 @@
                     (VPN) de los flujos futuros<br>
                     <input type="checkbox" name="valoracion_gastos" value="valor_mercado"> Valor de mercado<br>
                     <input type="checkbox" name="valoracion_gastos" value="otros"> Otros (especifique): <input
-                        type="text" name="valoracion_gastos_otros" style="width:180px;">
+                        type="text" name="valoracion_gastos_otros" class="gastos-width-180">
                 </li>
                 <li>
                     <b>¿La empresa realiza evaluaciones periódicas para determinar la vida útil y el deterioro de los
@@ -206,7 +186,7 @@
                     <input type="checkbox" name="impacto_positivo" value="reputacion_corporativa"> Mejora en la
                     reputación corporativa<br>
                     <input type="checkbox" name="impacto_positivo" value="otros"> Otros (especifique): <input
-                        type="text" name="impacto_positivo_otros" style="width:180px;">
+                        type="text" name="impacto_positivo_otros" class="gastos-width-180">
                 </li>
                 <li>
                     <b>¿Cuál ha sido el retorno estimado sobre la inversión (ROI) de las actividades de comercialización
@@ -238,7 +218,7 @@
                     marca<br>
                     <input type="checkbox" name="riesgo" value="cambio_regulatorio"> Cambios regulatorios o legales<br>
                     <input type="checkbox" name="riesgo" value="otros"> Otros (especifique): <input type="text"
-                        name="riesgo_otros" style="width:180px;">
+                        name="riesgo_otros" class="gastos-width-180">
                 </li>
                 <li>
                     <b>¿Ha implementado la empresa estrategias para mitigar estos riesgos?</b><br>
@@ -273,7 +253,7 @@
                     <input type="checkbox" name="area_prioritaria" value="colaboraciones"> Colaboraciones
                     estratégicas<br>
                     <input type="checkbox" name="area_prioritaria" value="otros"> Otros (especifique): <input
-                        type="text" name="area_prioritaria_otros" style="width:200px;">
+                        type="text" name="area_prioritaria_otros" class="gastos-width-200">
                 </li>
             </ol>
             <hr>
@@ -293,7 +273,7 @@
             </p>
 
         <section class = 'submit-button-container'>
-          <input type="submit" value="SUBMIT" class="submit-button"></input>
+          <input type="submit" value="SUBMIT" class="submit-button">
         </section>
         </form>
     </div> 

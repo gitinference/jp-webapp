@@ -1,25 +1,9 @@
-<!DOCTYPE html>
+{% extends "base.html" %}
 {% load static %}
-
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-
-    <title>Form Completed</title>
-
-    <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}" />
-    <link rel="apple-touch-icon" type="image/x-icon" href="{% static 'images/favicon-16x16.png' %}" />
-    <link rel="apple-touch-icon" type="image/x-icon" href="{% static 'images/favicon-32x32.png' %}" />
-    <link rel="apple-touch-icon" type="image/x-icon" href="{% static 'images/android-chrome-192x192.png' %}" />
-    <link rel="apple-touch-icon" type="image/x-icon" href="{% static 'images/android-chrome-512x512.png' %}" />
-
-    <link rel="stylesheet" href="{% static 'css/succesfull_page.css' %}" />
-    <link rel="stylesheet" href="{% static 'css/website.css' %}" />
-
-  </head>
-
-  <body>
-    <main>
+{% block title %}Form Completed{% endblock %}
+{% block cssheader %}<link rel="stylesheet" href="{% static 'css/succesfull_page.css' %}"><link rel="stylesheet" href="{% static 'css/website.css' %}">{% endblock %}
+{% block content %}
+<main>
         <section>
             <div class="text">
                 <h1>¡Su cuestionario ha sido enviado con éxito!</h1>
@@ -33,4 +17,4 @@
             </div>
         </section>
     </main>
-  </body>
+{% endblock %}

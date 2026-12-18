@@ -6,30 +6,8 @@
 {% endblock %}
 
     
-    <link rel="stylesheet" href="{% static 'css/website.css' %}" />
-  
-
 {% block header %}
-      <table>
-        <tr>
-          <td id="header_left">
-            JP-304 Rev.<br>
-            Junta de Planificación<br>
-            Subprograma de Análisis Económico
-          </td>
-          <td id="header_center">
-            <img src="{% static 'images/JP_poster.jpg' %}" alt="Logo JP" id="header_image"><br>
-            <b>RELACIÓN DE APORTACIONES FEDERALES APROBADAS,<br>
-                RECIBIDAS Y GASTADAS</b><br>
-            Orden Ejecutiva 12372
-          </td>
-          <td id="header_right">
-            Centro Gubernamental Roberto Sánchez Vilella<br>
-            Apartado 41119<br>
-            San Juan, Puerto Rico 00940-1119
-          </td>
-        </tr>
-      </table>
+{% include "partials/_header_jp.html" with header_revision="JP-304 Rev." header_heading_line_one="RELACIÓN DE APORTACIONES FEDERALES APROBADAS," header_heading_line_two="RECIBIDAS Y GASTADAS" header_subheading="Orden Ejecutiva 12372" %}
 {% endblock %}
 
 {% block form_content %}
@@ -38,7 +16,7 @@
       <div class="form-contenedor">
         <section class="intro">
           <br><h2>Cuestionario Para Medir los Gastos de Comercialización y Formación de Marca Como Activos Intangibles en Cuentas Nacionales</h2>
-          <form method="POST" action="{% url 'web_app:Cuestionario-gastos-de-comercialización-y-formación-de-marca' %}"></form>
+          
           <p>
             Este cuestionario tiene como objetivo recopilar información sobre la inversión, gestión y beneficios económicos
             futuros asociados a los gastos de comercialización y formación de marca, con el fin de evaluar su clasificación
@@ -47,7 +25,8 @@
           </p>
         </section>
 
-        <form id="questionnaireIntangibles" class="question-box">
+        <form id="questionnaireIntangibles" class="question-box" method="POST" action="{% url 'web_app:Cuestionario-gastos-de-comercialización-y-formación-de-marca' %}">
+          {% csrf_token %}
           <!-- I. Información General de la Empresa -->
           <fieldset class="section" id="sectionI">
             <legend><strong>I. Información General de la Empresa</strong></legend>
@@ -95,7 +74,7 @@
           </fieldset>
 
           <!-- II. Inversión en Comercialización y Formación de Marca -->
-          <fieldset class="section" id="sectionII" style="display: none;">
+          <fieldset class="section" id="sectionII" hidden>
             <legend><strong>II. Inversión en Comercialización y Formación de Marca</strong></legend>
 
             <div class="form-group"><br/>
@@ -141,7 +120,7 @@
           </fieldset>
 
           <!-- III. Beneficios Económicos Futuros -->
-          <fieldset class="section" id="sectionIII" style="display: none;">
+          <fieldset class="section" id="sectionIII" hidden>
             <legend><strong>III. Beneficios Económicos Futuros</strong></legend>
 
             <div class="form-group"><br/>
@@ -154,7 +133,7 @@
               <label for="benefits_uncertain">&emsp;No está seguro</label>
             </div>
 
-            <div class="form-group" id="benefits_materialization" style="display: none;"><br/>
+            <div class="form-group" id="benefits_materialization" hidden><br/>
               <label><strong>11. Si respondió “Sí”, ¿de qué manera espera que se materialicen estos beneficios?</strong></label><br/>
               <input type="checkbox" id="materialization_sales" name="benefit_materialization[]" value="Aumento Ventas"/>
               <label for="materialization_sales">&emsp;Aumento en las ventas o ingresos futuros</label><br/>
@@ -191,7 +170,7 @@
           </fieldset>
 
           <!-- IV. Registro Contable y Valorización -->
-          <fieldset class="section" id="sectionIV" style="display: none;">
+          <fieldset class="section" id="sectionIV" hidden>
             <legend><strong>IV. Registro Contable y Valorización</strong></legend>
 
             <div class="form-group"><br/>
@@ -227,7 +206,7 @@
           </fieldset>
 
           <!-- V. Resultados y Rendimiento de la Inversión -->
-          <fieldset class="section" id="sectionV" style="display: none;">
+          <fieldset class="section" id="sectionV" hidden>
             <legend><strong>V. Resultados y Rendimiento de la Inversión</strong></legend>
 
             <div class="form-group"><br/>
@@ -271,7 +250,7 @@
           </fieldset>
 
           <!-- VI. Riesgos y Desafíos -->
-          <fieldset class="section" id="sectionVI" style="display: none;">
+          <fieldset class="section" id="sectionVI" hidden>
             <legend><strong>VI. Riesgos y Desafíos</strong></legend>
 
             <div class="form-group"><br/>
@@ -307,7 +286,7 @@
           </fieldset>
 
           <!-- VII. Proyecciones y Estrategias Futuras -->
-          <fieldset class="section" id="sectionVII" style="display: none;">
+          <fieldset class="section" id="sectionVII" hidden>
             <legend><strong>VII. Proyecciones y Estrategias Futuras</strong></legend>
 
             <div class="form-group"><br/>
@@ -337,7 +316,7 @@
           </fieldset>
 
           <!-- VIII. Comentarios Adicionales -->
-          <fieldset class="section" id="sectionVIII" style="display: none;">
+          <fieldset class="section" id="sectionVIII" hidden>
             <legend><strong>VIII. Comentarios Adicionales</strong></legend>
 
             <div class="form-group"><br/>
@@ -347,7 +326,7 @@
           </fieldset>
 
           <!-- Botón de envío -->
-          <div class="form-group"  id="submitSection" style="text-align: center; margin-top: 20px;">
+          <div class="form-group gastos-submit-section"  id="submitSection">
             <button type="submit" class="submit-button" >Submit</button>
           </div>
         </form>
@@ -359,133 +338,7 @@
       </div>
   </main>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // Referencias generales
-      const form = document.getElementById('questionnaireIntangibles');
-      const thankYou = document.getElementById('thankYouMessage');
-      const submitSection = document.getElementById('submitSection');
-
-      // Referencias a cada sección
-      const sectionII = document.getElementById('sectionII');
-      const sectionIII = document.getElementById('sectionIII');
-      const sectionIV = document.getElementById('sectionIV');
-      const sectionV = document.getElementById('sectionV');
-      const sectionVI = document.getElementById('sectionVI');
-      const sectionVII = document.getElementById('sectionVII');
-      const sectionVIII = document.getElementById('sectionVIII');
-
-      // 1) Cuando el formulario se envíe
-      form.addEventListener('submit', function(event) {
-        event.preventDefault();            // Evita el envío tradicional
-        form.style.display = 'none';       // Oculta todo el formulario
-        submitSection.style.display = 'none'; // Oculta el botón
-        thankYou.style.display = 'block';  // Muestra el mensaje de agradecimiento
-      });
-
-      // 2) Mostrar/ocultar Sección II al responder pregunta 6
-      document.getElementById('investments_yes').addEventListener('change', function() {
-        sectionII.style.display = 'block';
-        // Ocultar secciones posteriores si venían visibles
-        sectionIII.style.display = 'none';
-        sectionIV.style.display = 'none';
-        sectionV.style.display = 'none';
-        sectionVI.style.display = 'none';
-        sectionVII.style.display = 'none';
-        sectionVIII.style.display = 'none';
-        submitSection.style.display = 'none';
-        // Si estaba visible el mensaje de agradecimiento, ocultarlo
-        thankYou.style.display = 'none';
-      });
-
-      document.getElementById('investments_no').addEventListener('change', function() {
-        // Si marca “No”, ocultar todas las secciones posteriores
-        sectionII.style.display = 'none';
-        sectionIII.style.display = 'none';
-        sectionIV.style.display = 'none';
-        sectionV.style.display = 'none';
-        sectionVI.style.display = 'none';
-        sectionVII.style.display = 'none';
-        sectionVIII.style.display = 'none';
-        // Mostrar directamente el botón de envío
-        submitSection.style.display = 'block';
-        // Ocultar el mensaje de agradecimiento si estuviera visible
-        thankYou.style.display = 'none';
-      });
-
-      // 3) Validar que, al cambiar de “No” a “Sí” o viceversa, se restaure visibilidad correcta
-      document.getElementById('investments_yes').addEventListener('change', function() {
-        form.style.display = 'block';
-      });
-      document.getElementById('investments_no').addEventListener('change', function() {
-        form.style.display = 'block';
-      });
-
-      // 4) Mostrar sección III en cuanto se ingrese un monto en campo 7
-      document.getElementById('investment_total').addEventListener('input', function() {
-        if (this.value.trim() !== '') {
-          sectionIII.style.display = 'block';
-        } else {
-          sectionIII.style.display = 'none';
-        }
-      });
-
-      // 5) Mostrar/ocultar detalle de materialización en sección III y habilitar sección IV
-      const benefitsRadios = document.getElementsByName('future_benefits');
-      benefitsRadios.forEach(radio => {
-        radio.addEventListener('change', function() {
-          if (this.value === 'Sí') {
-            document.getElementById('benefits_materialization').style.display = 'block';
-          } else {
-            document.getElementById('benefits_materialization').style.display = 'none';
-          }
-          sectionIV.style.display = 'block';
-        });
-      });
-
-      // 6) En sección IV: al elegir cualquier radio de "valuation_method", habilitar sección V
-      const valuationRadios = document.getElementsByName('valuation_method');
-      valuationRadios.forEach(radio => {
-        radio.addEventListener('change', function() {
-          sectionV.style.display = 'block';
-        });
-      });
-
-      // 7) En sección V: al marcar cualquier checkbox/radio, habilitar sección VI
-      const impactInputs = document.querySelectorAll('#sectionV input');
-      impactInputs.forEach(input => {
-        input.addEventListener('change', function() {
-          sectionVI.style.display = 'block';
-        });
-      });
-
-      // 8) En sección VI: al responder la última pregunta (litigios), habilitar sección VII
-      const litigationRadios = document.getElementsByName('litigation');
-      litigationRadios.forEach(radio => {
-        radio.addEventListener('change', function() {
-          sectionVII.style.display = 'block';
-        });
-      });
-
-      // 9) En sección VII: al responder la primera pregunta, habilitar sección VIII y botón de envío
-      const futureInvestmentRadios = document.getElementsByName('future_investment_plan');
-      futureInvestmentRadios.forEach(radio => {
-        radio.addEventListener('change', function() {
-          sectionVIII.style.display = 'block';
-          submitSection.style.display = 'block';
-        });
-      });
-
-      // 10) Mantener oculta por defecto la sección II en adelante y el botón/envío/mensaje
-      sectionII.style.display = 'none';
-      sectionIII.style.display = 'none';
-      sectionIV.style.display = 'none';
-      sectionV.style.display = 'none';
-      sectionVI.style.display = 'none';
-      sectionVII.style.display = 'none';
-      sectionVIII.style.display = 'none';
-      submitSection.style.display = 'none';
-      thankYou.style.display = 'none';
-    });
-  </script>
+{% endblock %}
+{% block jsfooter %}
+<script src="{% static 'js/forms/gastos/cuestionario_gastos_de_comercializacion.js' %}" defer></script>
 {% endblock %}

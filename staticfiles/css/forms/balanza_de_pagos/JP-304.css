@@ -90,16 +90,16 @@ td {
     text-align: center;
 }
 
-#year {
+:is(#year, .year) {
     width: 60px;
 }
 
-#left_box {
+:is(#left_box, .left_box) {
     text-align: left;
     border:none;
 }
 
-#right_box {
+:is(#right_box, .right_box) {
     text-align: right;
     border:none;
 }
@@ -107,7 +107,7 @@ td {
 #no_border {
     border:none;
 }
-#table_header {
+:is(#table_header, .table_header) {
     background-color: #f2f2f2;
     text-align: center;
 }
@@ -143,21 +143,21 @@ td {
     background-color: rgb(6, 122, 255);
 }
 
-#center_text {
+:is(#center_text, .center_text) {
     text-align: center;
     font-weight: normal;
     background-color: white;
     border: none;
 }
 
-#left_text {
+:is(#left_text, .left_text) {
     text-align: left;
     font-weight: normal;
     background-color: white;
     border: none;
 }
 
-#left_text_title {
+:is(#left_text_title, .left_text_title) {
     text-align: left;
     font-weight: normal;
     background-color: white;
@@ -174,7 +174,7 @@ td {
     margin-bottom: 30px;
 }
 
-#page-number {
+:is(#page-number, .page-number) {
     text-align: right;
     font-size: 18px;
     margin-top: 60px;

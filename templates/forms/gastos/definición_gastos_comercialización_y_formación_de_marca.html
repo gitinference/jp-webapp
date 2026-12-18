@@ -6,40 +6,20 @@
 {% endblock %}
 
     
-    <link rel="stylesheet" href="{% static 'css/website.css' %}" />
-  </head>
+
 
 {% block header %}
-      <table>
-        <tr>
-          <td id="header_left">
-            JP-304 Rev.<br>
-            Junta de Planificación<br>
-            Subprograma de Análisis Económico
-          </td>
-          <td id="header_center">
-            <img src="{% static 'images/JP_poster.jpg' %}" alt="Logo JP" id="header_image"><br>
-            <b>RELACIÓN DE APORTACIONES FEDERALES APROBADAS,<br>
-                RECIBIDAS Y GASTADAS</b><br>
-            Orden Ejecutiva 12372
-          </td>
-          <td id="header_right">
-            Centro Gubernamental Roberto Sánchez Vilella<br>
-            Apartado 41119<br>
-            San Juan, Puerto Rico 00940-1119
-          </td>
-        </tr>
-      </table>
+{% include "partials/_header_jp.html" with header_revision="JP-304 Rev." header_heading_line_one="RELACIÓN DE APORTACIONES FEDERALES APROBADAS," header_heading_line_two="RECIBIDAS Y GASTADAS" header_subheading="Orden Ejecutiva 12372" %}
 {% endblock %}
 
 {% block form_content %}
   <!-- Main -->  
     <main>
         <div class="form-contenedor">
-            <form id="brandingForm" class="question-box">
+            <form id="brandingForm" class="question-box" method="POST" action="{% url 'web_app:definición-gastos-comercialización-y-formacion-marca' %}">
+                {% csrf_token %}
                 <h2>Gastos de Comercialización y Formación de Marca</h2>
-                <form method="POST" action="{% url 'web_app:definición-gastos-comercialización-y-formacion-marca' %}">
-                    {% csrf_token %}
+                
                     <!-- Introducción y Objetivo -->
                     <section>
                         <p>
@@ -92,12 +72,14 @@
                                     <label><strong>3. Capacidad de medición confiable: </strong></label><br>
                                     <ul>
                                         <li>
-                                            La empresa debe poder estimar de manera razonable los costos de inversión y los beneficios económicos futuros. 
-                                            <strong><br>Seleccione a continuación si cumple o no:</strong></p>                                            
+                                            <p>
+                                                La empresa debe poder estimar de manera razonable los costos de inversión y los beneficios económicos futuros.
+                                                <strong><br>Seleccione a continuación si cumple o no:</strong>
+                                            </p>
                                             <input type="radio" id="invest3_yes" name="made_investments3" value="Sí" required>
-                                            <label for="invest_yes">&emsp;Sí</label><br>
+                                            <label for="invest3_yes">&emsp;Sí</label><br>
                                             <input type="radio" id="invest3_no3" name="made_investments3" value="No">
-                                            <label for="invest_no">&emsp;No</label>
+                                            <label for="invest3_no3">&emsp;No</label>
                                         </li>                
                                     </ul>
 
@@ -108,7 +90,7 @@
                     </fieldset>
                     
 
-                    <fieldset class="section" id="sectionII" style="display: block;">
+                    <fieldset class="section" id="sectionII">
                         <legend><strong>II. Principales Componentes</strong></legend>
                         <div>
                             <br><h2>Principales Componentes de los Gastos de Comercialización y Formación de Marca</h2>
@@ -120,16 +102,16 @@
                                 <li>
                                     Campañas en medios tradicionales (TV, radio, prensa) y digitales (SEO, redes sociales, marketing de contenidos). <br>
                                     <div>
-                                    <label for="totalInvestment"><strong>¿Cuál fue el monto total invertido (en moneda local): </strong></label>
-                                    <input type="number" id="totalInvestment" name="total_investment" min="0" step="0.01" required placeholder="Ingrese el monto total">
+                                    <label for="totalInvestment-1"><strong>¿Cuál fue el monto total invertido (en moneda local): </strong></label>
+                                    <input type="number" id="totalInvestment-1" name="total_investment" min="0" step="0.01" required placeholder="Ingrese el monto total">
                                     </div><br>                   
                                 </li>
 
                                 <li>
                                     Publicidad pagada, patrocinios y eventos promocionales.<br>
                                     <div>
-                                    <label for="totalInvestment"><strong>¿Cuál fue el monto total invertido (en moneda local): </strong></label>
-                                    <input type="number" id="totalInvestment" name="total_investment" min="0" step="0.01" required placeholder="Ingrese el monto total">
+                                    <label for="totalInvestment-2"><strong>¿Cuál fue el monto total invertido (en moneda local): </strong></label>
+                                    <input type="number" id="totalInvestment-2" name="total_investment" min="0" step="0.01" required placeholder="Ingrese el monto total">
                                     </div>   
                                 </li>
                             </ul>
@@ -141,16 +123,16 @@
                                 <li>
                                     Creación de logotipos, eslóganes, manuales de identidad corporativa. <br>
                                     <div>
-                                    <label for="totalInvestment"><strong>¿Cuál fue el monto total invertido (en moneda local): </strong></label>
-                                    <input type="number" id="totalInvestment" name="total_investment" min="0" step="0.01" required placeholder="Ingrese el monto total">
+                                    <label for="totalInvestment-3"><strong>¿Cuál fue el monto total invertido (en moneda local): </strong></label>
+                                    <input type="number" id="totalInvestment-3" name="total_investment" min="0" step="0.01" required placeholder="Ingrese el monto total">
                                     </div><br>                   
                                 </li>
 
                                 <li>
                                     Registro y gestión de marcas comerciales.<br>
                                     <div>
-                                    <label for="totalInvestment"><strong>¿Cuál fue el monto total invertido (en moneda local): </strong></label>
-                                    <input type="number" id="totalInvestment" name="total_investment" min="0" step="0.01" required placeholder="Ingrese el monto total">
+                                    <label for="totalInvestment-4"><strong>¿Cuál fue el monto total invertido (en moneda local): </strong></label>
+                                    <input type="number" id="totalInvestment-4" name="total_investment" min="0" step="0.01" required placeholder="Ingrese el monto total">
                                     </div>   
                                 </li>
                             </ul>
@@ -162,16 +144,16 @@
                                 <li>
                                     Análisis de consumidores, estudios de mercado, segmentación de clientes. <br>
                                     <div>
-                                    <label for="totalInvestment"><strong>¿Cuál fue el monto total invertido (en moneda local): </strong></label>
-                                    <input type="number" id="totalInvestment" name="total_investment" min="0" step="0.01" required placeholder="Ingrese el monto total">
+                                    <label for="totalInvestment-5"><strong>¿Cuál fue el monto total invertido (en moneda local): </strong></label>
+                                    <input type="number" id="totalInvestment-5" name="total_investment" min="0" step="0.01" required placeholder="Ingrese el monto total">
                                     </div><br>                   
                                 </li>
 
                                 <li>
                                     Definición de estrategias de diferenciación frente a la competencia.<br>
                                     <div>
-                                    <label for="totalInvestment"><strong>¿Cuál fue el monto total invertido (en moneda local): </strong></label>
-                                    <input type="number" id="totalInvestment" name="total_investment" min="0" step="0.01" required placeholder="Ingrese el monto total">
+                                    <label for="totalInvestment-6"><strong>¿Cuál fue el monto total invertido (en moneda local): </strong></label>
+                                    <input type="number" id="totalInvestment-6" name="total_investment" min="0" step="0.01" required placeholder="Ingrese el monto total">
                                     </div>   
                                 </li>
                             </ul>
@@ -183,16 +165,16 @@
                                 <li>
                                     Programas de recompensas, suscripciones, marketing relacional. <br>
                                     <div>
-                                    <label for="totalInvestment"><strong>¿Cuál fue el monto total invertido (en moneda local): </strong></label>
-                                    <input type="number" id="totalInvestment" name="total_investment" min="0" step="0.01" required placeholder="Ingrese el monto total">
+                                    <label for="totalInvestment-7"><strong>¿Cuál fue el monto total invertido (en moneda local): </strong></label>
+                                    <input type="number" id="totalInvestment-7" name="total_investment" min="0" step="0.01" required placeholder="Ingrese el monto total">
                                     </div><br>                   
                                 </li>
 
                                 <li>
                                     Gestión de la reputación corporativa y comunicación estratégica.<br>
                                     <div>
-                                    <label for="totalInvestment"><strong>¿Cuál fue el monto total invertido (en moneda local): </strong></label>
-                                    <input type="number" id="totalInvestment" name="total_investment" min="0" step="0.01" required placeholder="Ingrese el monto total">
+                                    <label for="totalInvestment-8"><strong>¿Cuál fue el monto total invertido (en moneda local): </strong></label>
+                                    <input type="number" id="totalInvestment-8" name="total_investment" min="0" step="0.01" required placeholder="Ingrese el monto total">
                                     </div>   
                                 </li>
                             </ul>
@@ -204,23 +186,23 @@
                                 <li>
                                     Inversión en el desarrollo de habilidades del equipo de ventas y atención al cliente. <br>
                                     <div>
-                                    <label for="totalInvestment"><strong>¿Cuál fue el monto total invertido (en moneda local): </strong></label>
-                                    <input type="number" id="totalInvestment" name="total_investment" min="0" step="0.01" required placeholder="Ingrese el monto total">
+                                    <label for="totalInvestment-9"><strong>¿Cuál fue el monto total invertido (en moneda local): </strong></label>
+                                    <input type="number" id="totalInvestment-9" name="total_investment" min="0" step="0.01" required placeholder="Ingrese el monto total">
                                     </div><br>                   
                                 </li>
 
                                 <li>
                                     Implementación de nuevas herramientas para mejorar la experiencia de marca. <br>
                                     <div>
-                                    <label for="totalInvestment"><strong>¿Cuál fue el monto total invertido (en moneda local): </strong></label>
-                                    <input type="number" id="totalInvestment" name="total_investment" min="0" step="0.01" required placeholder="Ingrese el monto total"><br>
+                                    <label for="totalInvestment-10"><strong>¿Cuál fue el monto total invertido (en moneda local): </strong></label>
+                                    <input type="number" id="totalInvestment-10" name="total_investment" min="0" step="0.01" required placeholder="Ingrese el monto total"><br>
                                     </div>   
                                 </li>
                             </ul>
                         </div>
                     </fieldset>
                     
-                    <fieldset class="section" id="sectionIII" style="display: block;">
+                    <fieldset class="section" id="sectionIII">
                         <legend><strong>III. Contable y ejemplos</strong></legend>
                     <div>
                         <br><h2>Tratamiento Contable en las Cuentas Nacionales</h2>
@@ -268,7 +250,7 @@
 
                 <!-- Botón de envío -->
                 <section class = 'submit-button-container'>
-                    <input type="submit" value="SUBMIT" class="submit-button"></input>
+                    <input type="submit" value="SUBMIT" class="submit-button">
                 </section>
                 <br>
             </form>

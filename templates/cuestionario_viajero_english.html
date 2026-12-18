@@ -13,6 +13,8 @@
     <title>English Questionnaire</title>
     <link rel="stylesheet" href="{% static 'css/cuestionario_viajero_spanish.css' %}"> 
     <script defer src="script.js"></script> <!-- Add your JS file -->
+
+<link rel="stylesheet" href="{% static 'css/template_inline_utilities.css' %}">
 </head>
 <body>
 
@@ -318,7 +320,7 @@
     <div>
         <label for="numberOfCompanions"><strong>10. How many people are you traveling with?</strong></label>
         <input type="number" id="number_of_companions" name="number_of_companions" min="0" required>
-        <div id="confirmCompanionsContainer" style="display: none;">
+        <div id="confirmCompanionsContainer" class="inline-style-6e22c58a7a">
             <button type="button" id="confirmCompanionsButton">Confirm</button>
         </div>
     </div>
@@ -338,7 +340,7 @@
             <label for="origin_other">&emsp;Other Country</label>
         </div>
         <!-- Dropdown that will appear dynamically -->
-        <div id="countryDropdownContainer" style="display: none; margin-top: 1px;">
+        <div id="countryDropdownContainer" class="inline-style-92911aa3c4">
             <label for="countrySelection">Select region:</label>
             <select id="countrySelection" name="country_selection">
                 <option value="">Select...</option>
@@ -581,7 +583,7 @@
     <!-- Question 14 -->
     <div id="question14">
         <label for="activities"><strong> What activities did you do during your visit? Select all that apply.</strong></label>
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 5px;">
+        <div class="inline-style-682f97d70a">
             <div>
                 <input type="checkbox" id="activity_nightlife" name="activities" value="Nightlife">
                 <label for="activity_nightlife">&emsp;Nightlife</label>
@@ -653,7 +655,7 @@
     <!-- Question 15 -->
     <div id="question15">
         <label for="discoveryMethod"><strong>15. How did you learn about Puerto Rico as a travel destination? Select all that apply.</strong></label>
-        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; margin-top: 5px;">
+        <div class="inline-style-4ef1f23f6f">
             <div>
                 <input type="checkbox" id="discovery_heritage" name="discovery_method" value="I am of Puerto Rican descent">
                 <label for="discovery_heritage">&emsp;I am of Puerto Rican descent</label>
@@ -788,7 +790,7 @@
             <label for="destination_other">&emsp;Other Country</label>
         </div>
         <!-- Dropdown for states (initially hidden) -->
-        <div id="usaStatesContainer" style="display: none; margin-top: 10px;">
+        <div id="usaStatesContainer" class="inline-style-aa74421894">
             <label for="usaStates">Select a state:</label>
             <select id="usaStates" name="usa_states">
                 <option value="">Select...</option>
@@ -845,7 +847,7 @@
             </select>
         </div>
         <!-- Dropdown for countries (initially hidden) -->
-        <div id="countriesContainer" style="display: none; margin-top: 10px;">
+        <div id="countriesContainer" class="inline-style-aa74421894">
             <label for="countries">Select a country:</label>
             <select id="countries" name="countries">
                 <option value="">Select...</option>
@@ -1071,231 +1073,6 @@
 
 </main>
 
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const caseSelection = document.getElementById("caseSelection");
-        const ageInput = document.getElementById("age");
-        const confirmAgeBtn = document.getElementById("confirmAgeBtn");
-        const submitButton = document.getElementById("submitButton");
-
-        // Check the case selection
-        caseSelection.addEventListener("change", () => {
-            if (caseSelection.value === "layover") {
-                alert("Gracias por su tiempo. El cuestionario ha terminado.");
-                submitButton.disabled = true; // Disable submit button
-            } else {
-                submitButton.disabled = false; // Enable submit button
-            }
-        });
-
-        // Age validation when Confirm button is clicked
-        confirmAgeBtn.addEventListener("click", () => {
-            const age = parseInt(ageInput.value, 10);
-            if (!isNaN(age) && age < 16) {
-                alert("Gracias por su tiempo. El cuestionario ha terminado.");
-                submitButton.disabled = true; // Disable submit button
-            } else if (isNaN(age) || age <= 0) {
-                alert("Por favor, ingrese una edad válida.");
-            } else {
-                submitButton.disabled = false; // Enable submit button if previously disabled
-            }
-        });
-    });
-
-    document.addEventListener("DOMContentLoaded", () => {
-        const numberOfCompanionsInput = document.getElementById("number_of_companions");
-        const confirmCompanionsContainer = document.getElementById("confirmCompanionsContainer");
-        const confirmCompanionsButton = document.getElementById("confirmCompanionsButton");
-
-        numberOfCompanionsInput.addEventListener("input", () => {
-            const companions = parseInt(numberOfCompanionsInput.value, 10);
-            if (companions >= 20) {
-                confirmCompanionsContainer.style.display = "block";
-            } else {
-                confirmCompanionsContainer.style.display = "none";
-            }
-        });
-
-        document.addEventListener("DOMContentLoaded", () => {
-        const otherRadio = document.getElementById("accommodation_other");
-        const otherSpecifyInput = document.getElementById("accommodation_other_specify");
-
-        otherRadio.addEventListener("change", () => {
-            if (otherRadio.checked) {
-                otherSpecifyInput.disabled = false;
-                otherSpecifyInput.focus();
-            }
-        });
-
-        const allRadios = document.querySelectorAll('input[name="accommodation"]');
-        allRadios.forEach(radio => {
-            if (radio.id !== "accommodation_other") {
-                radio.addEventListener("change", () => {
-                    otherSpecifyInput.disabled = true;
-                    otherSpecifyInput.value = "";
-                });
-            }
-        });
-    });
-
-        confirmCompanionsButton.addEventListener("click", () => {
-            alert(`Número de acompañantes confirmado: ${numberOfCompanionsInput.value}`);
-        });
-    });
-
-    // Question 11
-    document.addEventListener("DOMContentLoaded", () => {
-        // Select relevant elements
-        const originUsa = document.getElementById("origin_usa");
-        const originOther = document.getElementById("origin_other");
-        const countryDropdownContainer = document.getElementById("countryDropdownContainer");
-
-        // Function to toggle dropdown visibility
-        const updateDropdownVisibility = () => {
-            if (originOther.checked) {
-                countryDropdownContainer.style.display = "block";
-            } else {
-                countryDropdownContainer.style.display = "none";
-                document.getElementById("countrySelection").value = ""; // Reset dropdown selection
-            }
-        };
-
-        // Attach event listeners to the radio buttons
-        originUsa.addEventListener("change", updateDropdownVisibility);
-        originOther.addEventListener("change", updateDropdownVisibility);
-
-        // Ensure correct state on page load
-        updateDropdownVisibility();
-    });
-
-    // Question 12
-    document.addEventListener("DOMContentLoaded", () => {
-        const visitPurposeOther = document.getElementById("visit_purpose_other");
-        const visitPurposeOtherSpecify = document.getElementById("visit_purpose_other_specify");
-
-        // Enable/disable the "Otro" input field
-        visitPurposeOther.addEventListener("change", () => {
-            if (visitPurposeOther.checked) {
-                visitPurposeOtherSpecify.disabled = false;
-                visitPurposeOtherSpecify.focus();
-            } else {
-                visitPurposeOtherSpecify.disabled = true;
-                visitPurposeOtherSpecify.value = ""; // Clear the input field
-            }
-        });
-    });
-
-    // Question 13
-    document.addEventListener("DOMContentLoaded", () => {
-        const activityOtherCheckbox = document.getElementById("activity_other");
-        const activityOtherSpecify = document.getElementById("activity_other_specify");
-
-        activityOtherCheckbox.addEventListener("change", () => {
-            if (activityOtherCheckbox.checked) {
-                activityOtherSpecify.disabled = false;
-                activityOtherSpecify.focus();
-            } else {
-                activityOtherSpecify.disabled = true;
-                activityOtherSpecify.value = ""; // Clear the input field
-            }
-        });
-    });
-
-    //Question 14
-    document.addEventListener("DOMContentLoaded", () => {
-        const discoveryOtherCheckbox = document.getElementById("discovery_other");
-        const discoveryOtherSpecify = document.getElementById("discovery_other_specify");
-
-        discoveryOtherCheckbox.addEventListener("change", () => {
-            if (discoveryOtherCheckbox.checked) {
-                discoveryOtherSpecify.disabled = false;
-                discoveryOtherSpecify.focus();
-            } else {
-                discoveryOtherSpecify.disabled = true;
-                discoveryOtherSpecify.value = ""; // Clear the input field
-            }
-        });
-    });
-
-    // Question 20
-    document.addEventListener("DOMContentLoaded", () => {
-        const selects = document.querySelectorAll("#categoryPriorityContainer select");
-        const selectedValues = new Set();
-
-        selects.forEach(select => {
-            select.addEventListener("change", () => {
-                const currentValue = select.value;
-
-                // Check for duplicate priorities
-                if (selectedValues.has(currentValue)) {
-                    alert("Este número ya ha sido seleccionado para otra categoría. Por favor, elija un número diferente.");
-                    select.value = ""; // Reset the select
-                } else {
-                    // Remove the old value if it exists
-                    selectedValues.forEach(val => {
-                        if (!Array.from(selects).some(sel => sel.value === val)) {
-                            selectedValues.delete(val);
-                        }
-                    });
-                    // Add the new value
-                    selectedValues.add(currentValue);
-                }
-            });
-        });
-    });
-
-    // Question 21
-    document.addEventListener("DOMContentLoaded", () => {
-        const usaRadio = document.getElementById("destination_usa");
-        const otherRadio = document.getElementById("destination_other");
-        const usaStatesContainer = document.getElementById("usaStatesContainer");
-        const countriesContainer = document.getElementById("countriesContainer");
-
-        // Show or hide dropdowns based on radio selection
-        function updateDropdownVisibility() {
-            if (usaRadio.checked) {
-                usaStatesContainer.style.display = "block";
-                countriesContainer.style.display = "none";
-            } else if (otherRadio.checked) {
-                countriesContainer.style.display = "block";
-                usaStatesContainer.style.display = "none";
-            } else {
-                usaStatesContainer.style.display = "none";
-                countriesContainer.style.display = "none";
-            }
-        }
-
-        // Attach event listeners
-        usaRadio.addEventListener("change", updateDropdownVisibility);
-        otherRadio.addEventListener("change", updateDropdownVisibility);
-
-        // Initial state check
-        updateDropdownVisibility();
-    });
-
-    // Question 27
-    document.addEventListener("DOMContentLoaded", () => {
-        const prioritySelects = document.querySelectorAll(".prioritySelect");
-
-        prioritySelects.forEach((select) => {
-            select.addEventListener("change", () => {
-                const selectedValues = Array.from(prioritySelects).map(s => s.value);
-                prioritySelects.forEach((s) => {
-                    // Disable options already selected in other dropdowns
-                    Array.from(s.options).forEach((option) => {
-                        if (option.value && selectedValues.includes(option.value) && s.value !== option.value) {
-                            option.disabled = true;
-                        } else {
-                            option.disabled = false;
-                        }
-                    });
-                });
-            });
-        });
-    });
-
-   
-    
-</script>
+<script src="{% static 'js/pages/traveler-questionnaire-3a431804.js' %}"></script>
 </body>
 </html>

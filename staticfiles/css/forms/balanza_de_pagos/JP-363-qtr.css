@@ -133,7 +133,7 @@ body {
     background-color: rgb(6, 122, 255);
   }
   
-  #table-header {
+  :is(#table-header, .table-header) {
     background-color: #f2f2f2;
   }
   
@@ -143,19 +143,19 @@ body {
     font-size: 18px;
   }
   
-  #invest-column {
+  :is(#invest-column, .invest-column) {
     text-align: left;
     font-weight: 100;
   }
   
-  #year {
+  :is(#year, .year) {
     width: 24%;
     border: 1px solid #ccc;
     border-radius: 4px;
     background-color: #f8f8f8;
   }
   
-  #input-box {
+  :is(#input-box, .input-box) {
     width: 100%;
     height: 100%;
     padding: 6px 8px;

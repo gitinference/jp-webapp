@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="{% block language %}es{% endblock %}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+    <link rel="apple-touch-icon" href="{% static 'images/favicon-16x16.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'images/favicon-32x32.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'images/android-chrome-192x192.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'images/android-chrome-512x512.png' %}">
+    <link rel="stylesheet" href="{% static 'css/website.css' %}">
+    {% block cssheader %}{% endblock %}
+  </head>
+  <body>
+    {% block navbar %}{% include "partials/_navbar.html" %}{% endblock %}
+    {% block content %}{% endblock %}
+    {% block footer %}{% include "partials/_footer.html" %}{% endblock %}
+    <script src="{% static 'js/header_menu.js' %}" defer></script>
+    {% block jsfooter %}{% endblock %}
+  </body>
+</html>

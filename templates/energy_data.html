@@ -17,41 +17,19 @@
         <link rel="stylesheet" href="{% static 'css/website.css' %}">
 
         <!-- JS -->
-        <script> window.API_URL = "{{ api|escapejs }}";</script>
+        <script src="{% static 'js/pages/api-url-config.js' %}" data-api-url="{{ api }}"></script>
         <script src="{% static 'js/exportcsv.js' %}" defer></script>
         
     <!-- Ajustes de alineación: centro pero texto alineado a la izquierda dentro del contenedor -->
-    <style>
-        .content-wrapper {
-            max-width: 2000px; 
-            margin: 0 auto;  
-            padding: 0 1rem;
-        }
-        .content-wrapper * {
-            text-align: left;
-        }
-        
-        #vis.vega-embed,
-        #graph {
-            width: 100%;
-            margin-top: 18px; 
-        }
-        .content-wrapper h1,
-        .content-wrapper .main_content {
-            margin-left: 0 !important;
-            padding-left: 0 !important;
-        }
-        .graph_container h2 {
-            text-align: left;
-            margin-left: 0;
-        }
-    </style>
-    </head>
+    <link rel="stylesheet" href="{% static 'css/pages/energy_data-inline.css' %}">
+    
+<link rel="stylesheet" href="{% static 'css/template_inline_utilities.css' %}">
+</head>
 
     <body>
         <!-- NAVIGATION -->
         <div class="container">
-            <div class="burger" onclick="toggleBurgerMenu()">
+            <div class="burger" data-menu-toggle>
                 <span></span>
                 <span></span>
                 <span></span>
@@ -106,8 +84,8 @@
                         </select>
 
                         <button type="submit" id="submit">Submit</button>
-                        <button type="button" id="submit" onclick="downloadCSV('period','metric','files/index/energy')"
-                            title="Descargar archivo CSV Energy data"> Descargar CSV </button>
+                        <button type="button" id="submit"
+                            title="Descargar archivo CSV Energy data" data-page-actions-click="[{&quot;name&quot;:&quot;downloadCSV&quot;,&quot;args&quot;:[&quot;period&quot;,&quot;metric&quot;,&quot;files/index/energy&quot;]}]"> Descargar CSV </button>
                     </section>
                     <!-- Aquí entra el HTML del gráfico -->
                     <div id="graph">
@@ -176,7 +154,7 @@
 								<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3784.7501887340845!2d-66.0698374248245!3d18.
 												449648171336893!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c036f497801a7b7%3A0x68ace32a0663b72f!2sGov
 												ernor%20Roberto%20S%C3%A1nchez%20Vilella%20Government%20Center!5e0!3m2!1sen!2sus!4v1717000266481!5m2!1sen!2sus"
-												width="490" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+												width="490" height="200" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="inline-style-156f3d454d">
 								</iframe>
 							</div>
 						</div>
@@ -186,5 +164,6 @@
 		</footer>            
 
             <script src="{% static 'js/header_menu.js' %}" defer></script>
-    </body>
+    <script src="{% static 'js/pages/page_actions.js' %}"></script>
+</body>
 </html>
